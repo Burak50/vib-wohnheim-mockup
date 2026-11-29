@@ -91,6 +91,8 @@ figure.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cov
 figure.photo figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
 figure.photo figcaption small{font-weight:400;opacity:.85;margin-left:4px;font-size:12px}
+.sv{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:var(--tint);text-decoration:none;padding-block:6px}
+.sv:hover{text-decoration:underline}
 .credits{font-size:11px;line-height:1.5;color:var(--label2);max-width:100%}
 .credits a{color:inherit}
 
@@ -268,6 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="hero-photo">
       <figure class="photo"><img src="img/aussen.jpg" alt="Gründerzeit-Altbau in der Dortmunder Nordstadt"><figcaption><span data-i18n="ph0">Altbau in der Nordstadt</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
       <div class="street" aria-label="Bachstraße 5–7, 44147 Dortmund"><span>Bachstraße 5–7</span><small>44147 DORTMUND</small></div>
+      <a class="sv" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.52523,7.45591" target="_blank" rel="noopener" data-i18n="sv">Das echte Haus in Google Street View ansehen ↗</a>
     </div>
   </div>
 </section>
@@ -322,11 +325,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h2 data-i18n="gal-h">So wohnst du bei uns.</h2>
     <p class="sub" data-i18n="gal-sub">Bis eigene Fotos da sind, zeigen wir freie Beispielbilder, damit du dir das Wohnen bei uns vorstellen kannst.</p>
     <div class="gallery">
-      <figure class="photo"><img src="img/zimmer.jpg" alt="Zimmer mit Etagenbetten" ><figcaption><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/arbeitstische.jpg" alt="Lernraum mit Arbeitstischen" ><figcaption><span data-i18n="ph2">Arbeitstische</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/speisesaal.jpg" alt="Studenten beim Essen im Speisesaal" ><figcaption><span data-i18n="ph4">Speisesaal</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/gemeinschaft.jpg" alt="Gemeinschaftsraum mit Sofa und Küche" ><figcaption><span data-i18n="ph5">Gemeinschaftsraum</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/lernen.jpg" alt="Studenten lernen gemeinsam am Tisch" ><figcaption><span data-i18n="ph6">Gemeinsam lernen</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/zimmer.jpg" alt="Zimmer mit Etagenbetten" loading="lazy"><figcaption><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/arbeitstische.jpg" alt="Lernraum mit Arbeitstischen" loading="lazy"><figcaption><span data-i18n="ph2">Arbeitstische</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/speisesaal.jpg" alt="Studenten beim Essen im Speisesaal" loading="lazy"><figcaption><span data-i18n="ph4">Speisesaal</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/gemeinschaft.jpg" alt="Gemeinschaftsraum mit Sofa und Küche" loading="lazy"><figcaption><span data-i18n="ph5">Gemeinschaftsraum</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/lernen.jpg" alt="Studenten lernen gemeinsam am Tisch" loading="lazy"><figcaption><span data-i18n="ph6">Gemeinsam lernen</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -448,6 +451,7 @@ const T={
  h1:{tr:"Öğrencilik yıllarında yuvan. <span>Dortmund’un tam merkezinde.</span>",en:"Your home while you study. <span>Right in Dortmund.</span>"},
  herosub:{tr:"Oda, çalışma masası, günde üç öğün yemek ve yurtta din dersleri; hepsi sabit bir aylık ücrete. Bachstraße 5–7, Ana Tren İstasyonu’na 13&nbsp;dakika.",en:"A room, a desk, three meals a day and theology classes in the house, all for one flat monthly fee. Bachstraße 5–7, 13&nbsp;minutes to Dortmund main station."},
  ph0:{tr:"Nordstadt’ta eski bir bina",en:"A period building in the Nordstadt"}, ex:{tr:"Örnek fotoğraf",en:"Sample photo"},
+ sv:{tr:"Gerçek binayı Google Street View’da gör ↗",en:"See the real building on Google Street View ↗"},
  photos:{tr:"Örnek fotoğraflar, Wikimedia Commons",en:"Sample photos via Wikimedia Commons"},
  "gal-sub":{tr:"Kendi fotoğraflarımız gelene kadar, bizde yaşamayı hayal edebilmen için serbest lisanslı örnek resimler gösteriyoruz.",en:"Until our own photos are ready, these freely licensed sample pictures give you an idea of life here."},
  "offer-h":{tr:"Her şey dahil. Sen derslerine odaklan.",en:"Everything included. You focus on your studies."},
