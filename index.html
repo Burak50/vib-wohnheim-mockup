@@ -1,88 +1,131 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body>
 <title>VIB Studentenwohnheim Dortmund</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600&family=Doto:wght@700;900&display=swap">
 <style>
-/* Layout: Apple-style marketing page. Big system type, grouped inset lists for choices, one glass bar floating over content.
-   Contrast (light): label #1d1d1f on #fff 16.8:1 · secondary #6e6e73 on #fff 5.0:1, on #f5f5f7 4.6:1 · accent #9c4310 on #fff 6.4:1 */
+/* Layout: Apple foundations (system type, inset lists, contrast) + three things from the house's own world:
+   a Dortmund street sign, a departure board, and an 8-point star pattern in the one dark band.
+   Contrast (light): ink #18181b on #fff 17:1 · secondary #6b6b70 on #fff 5.3:1 · copper #9c4310 on #fff 6.4:1 · amber #ffb020 on #111 10:1 */
 :root{
-  --bg:#ffffff; --bg2:#f5f5f7; --fill:#ffffff; --sep:rgba(60,60,67,.18);
-  --label:#1d1d1f; --label2:#6e6e73; --tint:#9c4310; --tint-fill:rgba(156,67,16,.09);
-  --orange:#6e6e73; --glass:rgba(255,255,255,.72);
-  --ubahn:#0a5fd6; --sbahn:#2f7d32; --bus:#8a3fb5; --re:#c62828; --on-chip:#ffffff;
+  --bg:#ffffff; --bg2:#f4f4f2; --fill:#ffffff; --sep:rgba(60,60,67,.18);
+  --label:#18181b; --label2:#6b6b70; --tint:#9c4310; --tint-fill:rgba(156,67,16,.09);
+  --glass:rgba(255,255,255,.74); --todo:#6b6b70;
+  --ubahn:#0a5fd6; --sbahn:#2f7d32; --bus:#8a3fb5; --re:#c62828;
+  --sign:#1d4f9c; --board:#111111; --amber:#ffb020; --night:#1b1612; --night-fg:#f3ece4;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
-  --r-l:22px; --r-m:14px;
+  --din:"Barlow Semi Condensed","DIN Alternate","Arial Narrow",sans-serif;
+  --dot:"Doto",ui-monospace,"SF Mono",Menlo,monospace;
+  --r-l:20px; --r-m:14px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --bg2:#101012; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
-  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.15);
-  --orange:#a1a1a6; --glass:rgba(28,28,30,.72);
-  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961; --on-chip:#000000; color-scheme:dark}}
+  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.14);
+  --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
+  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
+  --board:#0b0b0b; --night:#16110d; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000; --bg2:#101012; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
-  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.15);
-  --orange:#ff9f0a; --glass:rgba(28,28,30,.72);
-  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961; --on-chip:#000000; color-scheme:dark}
+  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.14);
+  --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
+  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
+  --board:#0b0b0b; --night:#16110d; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--label);font:400 17px/1.47 var(--font);letter-spacing:-.01em;margin:0;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--label);font:400 17px/1.5 var(--font);letter-spacing:-.01em;margin:0;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.025em}
-h2{font-size:clamp(32px,4.6vw,48px);line-height:1.08}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
 p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sec{padding-block:88px}
+.sec{padding-block:96px}
 .sec.alt{background:var(--bg2)}
-.kicker{font-size:17px;font-weight:600;color:var(--tint);margin-bottom:8px}
-.sub{color:var(--label2);font-size:21px;line-height:1.38;max-width:34em;margin-top:14px}
+.sub{color:var(--label2);font-size:20px;line-height:1.45;max-width:33em;margin-top:14px}
 :focus-visible{outline:3px solid var(--tint);outline-offset:2px;border-radius:8px}
-.todo{color:var(--orange);font-style:italic}
+.todo{color:var(--todo);font-style:italic}
 
 /* glass navigation bar: the only translucent layer */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--glass);
   -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--sep)}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
-.bar .wrap{display:flex;align-items:center;gap:28px;min-height:52px}
+.bar .wrap{display:flex;align-items:center;gap:24px;min-height:52px}
 .brand{font-weight:700;font-size:17px;text-decoration:none;color:var(--label);display:flex;align-items:center;gap:8px}
 .brand .logo{width:28px;height:28px;border-radius:8px;border:1.5px dashed var(--label2);display:grid;place-items:center;font-size:8px;color:var(--label2);font-weight:600}
-.bar nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+.bar nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
 .bar nav a{color:var(--label);opacity:.8;text-decoration:none;padding-block:14px}
 .bar nav a:hover{opacity:1}
 .bar .btn{padding:8px 16px;min-height:34px;font-size:14px}
-@media (max-width:760px){.bar nav{display:none}.bar .btn{margin-left:auto}}
-
+.lang{display:flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px}
+.lang button{border:0;background:none;font:600 12px/1 var(--font);color:var(--label);min-width:36px;min-height:30px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+@media (max-width:860px){.bar nav{display:none}.lang{margin-left:auto}}
+@media (max-width:400px){.bar .cta-top{display:none}}
 .note{font-size:13px;color:var(--label2);text-align:center;padding:8px 16px;background:var(--bg2)}
 
-/* buttons: filled capsule for the primary action, tinted for secondary */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:12px 22px;border-radius:999px;border:0;
   font:600 17px/1 var(--font);text-decoration:none;cursor:pointer;background:var(--tint);color:var(--bg)}
 .btn.tinted{background:var(--tint-fill);color:var(--tint)}
 .btn:active{opacity:.75}
 
-/* hero */
-.hero{padding-block:72px 56px}
-.hero h1{font-size:clamp(44px,7.4vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:11.5em}
-.hero h1 span{color:var(--tint)}
-.hero .sub{font-size:clamp(19px,2.2vw,24px)}
-.who{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-size:15px;font-weight:600;background:var(--tint-fill);color:var(--tint);padding:6px 12px;border-radius:999px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.photo{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  color:var(--label2);font-size:15px;font-weight:600;text-align:center;padding:16px;min-width:0;max-width:100%}
-.photo svg{width:34px;height:34px;opacity:.55;margin-bottom:6px}
-.photo small{font-weight:400;font-size:13px}
-.hero .photo{aspect-ratio:16/7;margin-top:52px}
-@media (max-width:600px){.hero .photo{aspect-ratio:4/3}}
+/* hero: text left, photo right with a real street sign on it */
+.hero{padding-block:64px 88px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em}
+.hero .sub{font-size:clamp(18px,1.9vw,21px)}
+.who{font-size:15px;font-weight:600;color:var(--tint);margin-bottom:16px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-photo{position:relative;min-width:0}
+.hero-photo .photo{aspect-ratio:4/5;max-height:560px;width:100%}
+.street{position:absolute;left:-22px;top:34px;transform:rotate(-2.5deg);background:var(--sign);color:#fff;border-radius:6px;padding:5px;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);font-family:var(--din);font-weight:600;letter-spacing:.01em}
+.street span{display:block;border:2.5px solid #fff;border-radius:4px;padding:6px 18px 4px;font-size:clamp(26px,3vw,36px);line-height:1}
+.street small{display:block;font-size:13px;text-align:right;padding:3px 6px 0;opacity:.9;letter-spacing:.04em}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo .photo{aspect-ratio:4/3}.street{left:12px;top:-18px}}
 
-/* key facts */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.fact{background:var(--fill);border-radius:var(--r-l);padding:28px;display:flex;flex-direction:column;gap:6px}
-.fact .ic{width:30px;height:30px;color:var(--tint);margin-bottom:6px}
-.fact .big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.fact .big small{font-size:17px;font-weight:500;color:var(--label2);letter-spacing:0}
-.fact h3{font-size:21px}
-.fact p{color:var(--label2)}
-.fact .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.fact .pills span{font-size:14px;font-weight:500;background:var(--bg2);border-radius:999px;padding:5px 11px}
-@media (max-width:820px){.facts{grid-template-columns:1fr}}
+.photo{position:relative;border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--label2);font-size:15px;font-weight:600;text-align:center;padding:16px;min-width:0;max-width:100%;
+  background:var(--bg2);outline:1.5px dashed var(--sep);outline-offset:-10px}
+.photo small{font-weight:400;font-size:13px}
+.sec.alt .photo{background:var(--fill)}
+
+figure.photo{margin:0;padding:0;outline:none;background:var(--bg2)}
+figure.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figure.photo figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+figure.photo figcaption small{font-weight:400;opacity:.85;margin-left:4px;font-size:12px}
+.credits{font-size:11px;line-height:1.5;color:var(--label2);max-width:100%}
+.credits a{color:inherit}
+
+/* offer as a price list */
+.offer{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:820px){.offer{grid-template-columns:1fr;gap:28px}}
+.receipt{background:var(--fill);border-radius:var(--r-l);padding:28px 28px 22px;font-variant-numeric:tabular-nums}
+.receipt h3{font-size:15px;font-weight:600;color:var(--label2);letter-spacing:0;margin-bottom:10px}
+.receipt ul{list-style:none;margin:0;padding:0}
+.receipt li{display:flex;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--sep)}
+.receipt li span:first-child{flex:none}
+.receipt li i{flex:1;border-bottom:2px dotted var(--sep);transform:translateY(-4px)}
+.receipt li b{font-weight:500;color:var(--label2);flex:none}
+.receipt .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:18px}
+.receipt .sum span{font-weight:600}
+.receipt .sum b{font-size:44px;letter-spacing:-.03em;line-height:1;color:var(--tint)}
+.receipt .fine{font-size:13px;margin-top:10px}
+
+/* the one dark band: faith & study, with an 8-point star tiling */
+.night{background:var(--night);color:var(--night-fg);position:relative;overflow:hidden}
+.night::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ff9f5c' stroke-width='1.4'%3E%3Cpath d='M36 14 42.4 29.6 58 36 42.4 42.4 36 58 29.6 42.4 14 36 29.6 29.6Z'/%3E%3Crect x='20.5' y='20.5' width='31' height='31' transform='rotate(45 36 36)'/%3E%3Crect x='20.5' y='20.5' width='31' height='31'/%3E%3Cpath d='M0 0 14 0M58 0 72 0M0 72 14 72M58 72 72 72M0 0 0 14M0 58 0 72M72 0 72 14M72 58 72 72'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.night .wrap{position:relative}
+.night .sub{color:rgba(243,236,228,.78)}
+.faith{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.faith h3{font-size:22px;margin-bottom:8px;color:#ffb47e}
+.faith p{color:rgba(243,236,228,.82)}
+.faith .todo{color:rgba(243,236,228,.6)}
+.faith .blk+.blk{margin-top:28px}
+.day{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,236,228,.18)}
+.day li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(243,236,228,.18)}
+.day small{font-variant-numeric:tabular-nums;color:rgba(243,236,228,.6);font-size:14px;min-width:64px}
+.day li.hl{color:#ffb47e;font-weight:600}
+@media (max-width:820px){.faith{grid-template-columns:1fr;gap:36px}}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px;margin-top:40px}
@@ -91,12 +134,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* grouped inset list (iOS) */
 .list{background:var(--fill);border-radius:var(--r-m);overflow:hidden}
+.sec:not(.alt) .list,.sec:not(.alt) .avatar,.sec:not(.alt) .receipt{background:var(--bg2)}
 .list-h{font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--label2);padding:0 16px 6px}
-.list-f{font-size:13px;color:var(--label2);padding:8px 16px 0}
+.list-f{font-size:13px;color:var(--label2);padding:8px 4px 0}
 .row{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;position:relative;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left}
 .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
 button.row{cursor:pointer}
-button.row:hover{background:var(--bg2)}
+button.row:hover{background:rgba(118,118,128,.1)}
 .row .main{flex:1;min-width:0}
 .row .t1{font-weight:500}
 .row .t2{font-size:15px;color:var(--label2)}
@@ -109,26 +153,36 @@ button.row:hover{background:var(--bg2)}
 .loc-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px;margin-top:44px;align-items:start}
 @media (max-width:900px){.loc-grid{grid-template-columns:1fr}}
 .side{display:flex;flex-direction:column;gap:28px;min-width:0}
-.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 7px;border-radius:7px;font-size:13px;font-weight:700;color:var(--on-chip);flex:none}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 7px;border-radius:7px;font-size:13px;font-weight:700;color:#fff;flex:none}
 .chip.walk{background:var(--bg2);color:var(--label2)}
 .chip.u{background:var(--ubahn)}.chip.s{background:var(--sbahn)}.chip.b{background:var(--bus)}.chip.re{background:var(--re)}
-.steps .row{min-height:52px;align-items:flex-start}
-.steps .chip{margin-top:1px}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px;font-weight:600}
-.total b{font-size:28px;letter-spacing:-.02em;color:var(--tint);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip:not(.walk){color:#000}}
+:root[data-theme="dark"] .chip:not(.walk){color:#000}
+
+/* departure board */
+.board{background:var(--board);color:var(--amber);border-radius:var(--r-m);padding:18px 18px 8px;box-shadow:inset 0 0 0 3px #2a2a2a}
+.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--dot);font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
+  padding-bottom:10px;border-bottom:1px dashed rgba(255,176,32,.35)}
+.board .bh b{font-size:30px;white-space:nowrap}
+.board .dest{font-family:var(--dot);font-weight:700;font-size:15px;letter-spacing:.05em;color:#ffd27a;padding:10px 0 4px;text-transform:uppercase}
+.board .st{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.board .st .t1{color:#f5f5f5;font-weight:500}
+.board .st .t2{color:#a8a8a8;font-size:14px}
+.board .chip{color:#fff}
+.board .chip.walk{background:#2a2a2a;color:#d0d0d0}
 
 .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(118,118,128,.14);border-radius:10px;padding:3px;margin-bottom:12px}
 .seg button{border:0;background:none;font:500 14px/1 var(--font);color:var(--label);min-height:34px;border-radius:8px;cursor:pointer}
-.seg button[aria-selected="true"]{background:var(--fill);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+.seg button[aria-selected="true"]{background:var(--fill);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .map{position:relative;border-radius:var(--r-l);overflow:hidden;max-width:100%;background:var(--fill)}
 .map img{display:block;width:100%;height:auto}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
-.pin i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #1d1d1f}
-.pin b{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);background:rgba(255,255,255,.94);color:#1d1d1f;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.pin i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #18181b}
+.pin b{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);background:rgba(255,255,255,.95);color:#18181b;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pin.flip b{left:auto;right:calc(100% + 6px)}
 .pin.home i{width:24px;height:24px;background:#9c4310;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.pin.home b{background:#9c4310;color:#fff}
+.pin.home b{background:#1d4f9c;color:#fff;font-family:var(--din);font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .pin.uni-pin i{border-color:#9c4310}
 .pin.uni-pin:not(.on) b{display:none}
 .pin.uni-pin.on i{background:#9c4310;width:20px;height:20px;border-color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -139,31 +193,14 @@ button.row:hover{background:var(--bg2)}
 .lines .chip{min-width:0;height:22px;font-size:12px;padding:0 6px;border-radius:6px}
 .stops-list{margin-top:20px}
 
-/* faith & study */
-.faith{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:44px}
-.faith .card{background:var(--bg2);border-radius:var(--r-l);padding:32px;display:flex;flex-direction:column;gap:10px}
-.faith .card h3{font-size:24px}
-.faith .card p{color:var(--label2)}
-.faith .ic{width:32px;height:32px;color:var(--tint)}
-.day{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
-.day li{display:flex;gap:14px;align-items:center;min-height:44px;position:relative;padding-left:4px}
-.day li::before{content:"";width:12px;height:12px;border-radius:50%;border:2.5px solid var(--tint);background:var(--bg2);flex:none;z-index:1}
-.day li:not(:last-child)::after{content:"";position:absolute;left:9px;top:28px;height:32px;border-left:2px solid var(--sep)}
-.day li.hl{font-weight:600}
-.day li.hl::before{background:var(--tint)}
-.day small{color:var(--label2);margin-left:auto;font-size:13px}
-@media (max-width:820px){.faith{grid-template-columns:1fr}}
-
-/* steps to move in */
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.how div{background:var(--fill);border-radius:var(--r-l);padding:28px}
-.how .no{width:32px;height:32px;border-radius:50%;background:var(--tint-fill);color:var(--tint);display:grid;place-items:center;font-weight:700;margin-bottom:16px}
-.how h3{font-size:21px;margin-bottom:6px}
+/* moving in: one quiet line of three */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.how div{border-top:2px solid var(--label);padding-top:16px}
+.how h3{font-size:20px;margin-bottom:6px}
+.how h3::after{content:" →";color:var(--tint)}
+.how div:last-child h3::after{content:""}
 .how p{color:var(--label2)}
-@media (max-width:820px){.how{grid-template-columns:1fr}}
-.sec:not(.alt) .how div,.sec:not(.alt) .fact,.sec:not(.alt) .list,.sec:not(.alt) .avatar{background:var(--bg2)}
-.sec:not(.alt) button.row:hover{background:rgba(118,118,128,.12)}
-.sec.alt .photo{background:var(--fill)}
+@media (max-width:820px){.how{grid-template-columns:1fr;gap:24px}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;margin-top:44px;align-items:start}
@@ -177,14 +214,13 @@ button.row:hover{background:var(--bg2)}
 form{display:flex;flex-direction:column;gap:22px;min-width:0}
 .field{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;position:relative}
 .field+.field::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
-.field label{width:120px;flex:none;font-weight:500}
+.field label{width:130px;flex:none;font-weight:500}
 .field input,.field select{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--label);padding:8px 0;text-align:right;outline:none}
 .field select{text-align-last:right;cursor:pointer}
-.field:focus-within{background:var(--tint-fill)}
+.field:focus-within,.area:focus-within{background:var(--tint-fill)}
 .area{padding:14px 16px}
 .area label{display:block;font-weight:500;margin-bottom:6px}
 .area textarea{width:100%;border:0;background:none;font:inherit;color:var(--label);resize:vertical;min-height:96px;outline:none}
-.area:focus-within{background:var(--tint-fill)}
 .toggle{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:52px;border-top:1px solid var(--sep)}
 .toggle label{flex:1;font-size:15px;color:var(--label2)}
 .switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
@@ -198,26 +234,14 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 footer{padding-block:28px;font-size:12px;color:var(--label2);background:var(--bg2);border-top:1px solid var(--sep)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-/* language switch: small segmented control in the bar */
-.lang{display:flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px;margin-left:12px}
-.bar nav+.lang{margin-left:0}
-.lang button{border:0;background:none;font:600 12px/1 var(--font);color:var(--label);min-width:36px;min-height:30px;border-radius:7px;cursor:pointer;letter-spacing:.02em}
-.lang button[aria-pressed="true"]{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-@media (max-width:760px){.lang{margin-left:auto}.bar .cta-top{margin-left:0}}
-@media (max-width:400px){.bar .cta-top{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
-  <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M4 10h9M4 14h9"/></symbol>
-  <symbol id="i-meal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8a2 2 0 0 1-2 2M8 3v6"/><path d="M17 21V3c-2 1.5-3 4-3 7s1 4 3 4"/></symbol>
-  <symbol id="i-desk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v10M19 10v10"/><path d="M14 10V5h4v5"/><path d="M5 15h6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6Z"/><path d="M12 6v14.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
 </svg>
 
-<div class="note" data-i18n="note">Mockup-Entwurf · Fotos, Ansprechpartner und Telefonnummer sind Platzhalter</div>
+<div class="note" data-i18n="note">Mockup-Entwurf · Fotos sind Beispielbilder, Ansprechpartner und Telefonnummer sind Platzhalter</div>
 
 <header class="bar">
   <div class="wrap">
@@ -235,83 +259,80 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <p class="who" data-i18n="who">Für junge Männer im Studium</p>
-    <h1 data-i18n="h1">Dein Zuhause fürs Studium. <span>Mitten in Dortmund.</span></h1>
-    <p class="sub" data-i18n="herosub">Zimmer, Arbeitsplatz, drei Mahlzeiten am Tag und Theologieunterricht im Haus, für eine feste Pauschale. Bachstraße 5–7, 13&nbsp;Minuten bis zum Hauptbahnhof.</p>
-    <div class="actions"><a class="btn" href="#kontakt" data-i18n="cta">Platz anfragen</a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
-    <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph0">Wohnheim von außen</span><small data-i18n="soon">Foto folgt</small></div>
-  </div>
-</section>
-
-<section class="sec alt" id="angebot">
-  <div class="wrap">
-    <p class="kicker" data-i18n="nav1">Angebot</p>
-    <h2 data-i18n="offer-h">Alles drin. Du kümmerst dich ums Studium.</h2>
-    <div class="facts">
-      <div class="fact">
-        <svg class="ic"><use href="#i-euro"/></svg>
-        <div class="big">~300 € <small data-i18n="permonth">pro Monat</small></div>
-        <p data-i18n="f1">Feste Mietpauschale, keine Nebenkostenabrechnung. <span class="todo">[Was enthalten ist, ergänzen]</span></p>
-      </div>
-      <div class="fact">
-        <svg class="ic"><use href="#i-meal"/></svg>
-        <div class="big">3 <small data-i18n="meals">Mahlzeiten am Tag</small></div>
-        <p data-i18n="f2">Gemeinsam im Haus gekocht und gegessen.</p>
-        <div class="pills"><span data-i18n="m1">Frühstück</span><span data-i18n="m2">Mittagessen</span><span data-i18n="m3">Abendessen</span></div>
-      </div>
-      <div class="fact">
-        <svg class="ic"><use href="#i-desk"/></svg>
-        <h3 data-i18n="f3h">Lernen und Schlafen</h3>
-        <p data-i18n="f3">Arbeitstische zum Lernen, Schlafzimmer und Gemeinschaftsräume. <span class="todo">[Belegung, WLAN ergänzen]</span></p>
-      </div>
+    <div>
+      <p class="who" data-i18n="who">Für junge Männer im Studium</p>
+      <h1 data-i18n="h1">Dein Zuhause fürs Studium. <span>Mitten in Dortmund.</span></h1>
+      <p class="sub" data-i18n="herosub">Zimmer, Arbeitsplatz, drei Mahlzeiten am Tag und Theologieunterricht im Haus, für eine feste Pauschale. Bachstraße 5–7, 13&nbsp;Minuten bis zum Hauptbahnhof.</p>
+      <div class="actions"><a class="btn" href="#kontakt" data-i18n="cta">Platz anfragen</a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
+    </div>
+    <div class="hero-photo">
+      <figure class="photo"><img src="img/aussen.jpg" alt="Gründerzeit-Altbau in der Dortmunder Nordstadt"><figcaption><span data-i18n="ph0">Altbau in der Nordstadt</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <div class="street" aria-label="Bachstraße 5–7, 44147 Dortmund"><span>Bachstraße 5–7</span><small>44147 DORTMUND</small></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="studium">
+<section class="sec alt" id="angebot">
+  <div class="wrap offer">
+    <div>
+      <h2 data-i18n="offer-h">Alles drin. Du kümmerst dich ums Studium.</h2>
+      <p class="sub" data-i18n="offer-sub">Eine Pauschale im Monat, und der Alltag ist geregelt: Essen, Lernplatz und Unterricht gehören dazu.</p>
+    </div>
+    <div class="receipt">
+      <h3 data-i18n="rc-h">Das ist in deiner Pauschale drin</h3>
+      <ul>
+        <li><span data-i18n="r1">Platz im Zimmer mit Arbeitstisch</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r2">Frühstück, Mittag- und Abendessen</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r3">Theologieunterricht im Haus</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r4">Nebenkosten</span><i></i><b data-i18n="incl">inklusive</b></li>
+      </ul>
+      <div class="sum"><span data-i18n="total">Pauschale pro Monat</span><b>~300 €</b></div>
+      <p class="fine todo" data-i18n="rc-note">[Genaue Leistungen, Belegung, WLAN und Betrag bestätigen]</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="studium">
   <div class="wrap">
-    <p class="kicker" data-i18n="nav2">Studium und Glaube</p>
     <h2 data-i18n="faith-h">Nach der Uni ist der Tag nicht vorbei.</h2>
     <p class="sub" data-i18n="faith-sub">Neben dem Studium lernst du bei uns auch deinen Glauben besser kennen. Ein islamischer Theologe steht dir im Haus zur Seite.</p>
     <div class="faith">
-      <div class="card">
-        <svg class="ic"><use href="#i-book"/></svg>
-        <h3 data-i18n="th-h">Theologe im Haus</h3>
-        <p data-i18n="th">Ein islamischer Theologe begleitet die Bewohner, gibt Unterricht und ist Ansprechpartner für Fragen zu Glaube und Alltag.</p>
-        <h3 style="margin-top:14px" data-i18n="plan-h">Unterricht nach Plan</h3>
-        <p data-i18n="plan">Der Theologieunterricht findet nach einem festen Plan statt, passend zu den Vorlesungszeiten. <span class="todo">[Wochenplan und Themen ergänzen]</span></p>
+      <div>
+        <div class="blk"><h3 data-i18n="th-h">Theologe im Haus</h3>
+          <p data-i18n="th">Ein islamischer Theologe begleitet die Bewohner, gibt Unterricht und ist Ansprechpartner für Fragen zu Glaube und Alltag.</p></div>
+        <div class="blk"><h3 data-i18n="plan-h">Unterricht nach Plan</h3>
+          <p data-i18n="plan">Der Theologieunterricht findet nach einem festen Plan statt, passend zu den Vorlesungszeiten. <span class="todo">[Wochenplan und Themen ergänzen]</span></p></div>
       </div>
-      <div class="card">
+      <div>
         <h3 data-i18n="day-h">So sieht ein Tag aus</h3>
         <ol class="day">
-          <li><span data-i18n="d1">Frühstück im Haus</span><small data-i18n="time">[Uhrzeit]</small></li>
-          <li><span data-i18n="d2">Vorlesungen an der Uni</span><small data-i18n="time">[Uhrzeit]</small></li>
-          <li><span data-i18n="d3">Mittag- oder Abendessen</span><small data-i18n="time">[Uhrzeit]</small></li>
-          <li class="hl"><span data-i18n="d4">Unterricht beim Theologen</span><small data-i18n="time">[Uhrzeit]</small></li>
-          <li><span data-i18n="d5">Lernzeit an den Arbeitstischen</span><small data-i18n="time">[Uhrzeit]</small></li>
+          <li><small data-i18n="time">[Uhrzeit]</small><span data-i18n="d1">Frühstück im Haus</span></li>
+          <li><small data-i18n="time">[Uhrzeit]</small><span data-i18n="d2">Vorlesungen an der Uni</span></li>
+          <li><small data-i18n="time">[Uhrzeit]</small><span data-i18n="d3">Mittag- oder Abendessen</span></li>
+          <li class="hl"><small data-i18n="time">[Uhrzeit]</small><span data-i18n="d4">Unterricht beim Theologen</span></li>
+          <li><small data-i18n="time">[Uhrzeit]</small><span data-i18n="d5">Lernzeit an den Arbeitstischen</span></li>
         </ol>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="einblicke">
+<section class="sec" id="einblicke">
   <div class="wrap">
-    <p class="kicker" data-i18n="nav3">Einblicke</p>
     <h2 data-i18n="gal-h">So wohnst du bei uns.</h2>
+    <p class="sub" data-i18n="gal-sub">Bis eigene Fotos da sind, zeigen wir freie Beispielbilder, damit du dir das Wohnen bei uns vorstellen kannst.</p>
     <div class="gallery">
-      <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph1">Außenansicht</span><small data-i18n="soon">Foto folgt</small></div>
-      <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph2">Arbeitstische</span><small data-i18n="soon">Foto folgt</small></div>
-      <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="soon">Foto folgt</small></div>
-      <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph4">Speisesaal</span><small data-i18n="soon">Foto folgt</small></div>
-      <div class="photo"><svg><use href="#i-photo"/></svg><span data-i18n="ph5">Gemeinschaftsraum</span><small data-i18n="soon">Foto folgt</small></div>
+      <figure class="photo"><img src="img/zimmer.jpg" alt="Zimmer mit Etagenbetten" ><figcaption><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/arbeitstische.jpg" alt="Lernraum mit Arbeitstischen" ><figcaption><span data-i18n="ph2">Arbeitstische</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/speisesaal.jpg" alt="Studenten beim Essen im Speisesaal" ><figcaption><span data-i18n="ph4">Speisesaal</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/gemeinschaft.jpg" alt="Gemeinschaftsraum mit Sofa und Küche" ><figcaption><span data-i18n="ph5">Gemeinschaftsraum</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/lernen.jpg" alt="Studenten lernen gemeinsam am Tisch" ><figcaption><span data-i18n="ph6">Gemeinsam lernen</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sec" id="lage">
+<section class="sec alt" id="lage">
   <div class="wrap">
-    <p class="kicker" data-i18n="loc-k">Lage und Anbindung</p>
     <h2 data-i18n="loc-h">Wo studierst du?</h2>
     <p class="sub" data-i18n="loc-sub">Wähle deine Hochschule und sieh die schnellste Verbindung ab Haustür an einem Werktagmorgen.</p>
     <div class="loc-grid">
@@ -321,9 +342,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <div class="list" role="radiogroup" aria-labelledby="uni-h" id="unis"></div>
         </div>
         <div>
-          <p class="list-h" data-i18n="conn">Verbindung</p>
-          <div class="list steps" aria-live="polite">
-            <div class="total"><span id="route-name"></span><b id="route-min"></b></div>
+          <div class="board" aria-live="polite">
+            <div class="bh"><span data-i18n="board">Ab Bachstraße</span><b id="route-min"></b></div>
+            <div class="dest" id="route-name"></div>
             <div id="route-steps"></div>
           </div>
           <p class="list-f" data-i18n="src">Quelle: VRR-Fahrplanauskunft, Werktag 7–8 Uhr. Tür zu Tür mit Fußwegen und Wartezeit, gerundet.</p>
@@ -352,21 +373,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec">
   <div class="wrap">
-    <p class="kicker" data-i18n="mv-k">Einziehen</p>
     <h2 data-i18n="mv-h">In drei Schritten zu deinem Platz.</h2>
     <div class="how">
-      <div><span class="no">1</span><h3 data-i18n="s1h">Anfrage senden</h3><p data-i18n="s1">Schreib der Wohnheimleitung über das Formular oder per WhatsApp, ab wann du einen Platz suchst.</p></div>
-      <div><span class="no">2</span><h3 data-i18n="s2h">Besichtigen</h3><p data-i18n="s2">Ihr macht einen Termin aus. Du schaust dir Zimmer und Haus an und stellst deine Fragen.</p></div>
-      <div><span class="no">3</span><h3 data-i18n="s3h">Einziehen</h3><p data-i18n="s3">Ist ein Platz frei, besprecht ihr Vertrag und Einzugstag.</p></div>
+      <div><h3 data-i18n="s1h">Anfrage senden</h3><p data-i18n="s1">Schreib der Wohnheimleitung über das Formular oder per WhatsApp, ab wann du einen Platz suchst.</p></div>
+      <div><h3 data-i18n="s2h">Besichtigen</h3><p data-i18n="s2">Ihr macht einen Termin aus. Du schaust dir Zimmer und Haus an und stellst deine Fragen.</p></div>
+      <div><h3 data-i18n="s3h">Einziehen</h3><p data-i18n="s3">Ist ein Platz frei, besprecht ihr Vertrag und Einzugstag.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="kontakt">
+<section class="sec alt" id="kontakt">
   <div class="wrap">
-    <p class="kicker" data-i18n="nav5">Kontakt</p>
     <h2 data-i18n="ct-h">Frag uns direkt.</h2>
     <p class="sub" data-i18n="ct-sub">Die Wohnheimleitung beantwortet deine Fragen zu freien Plätzen, Besichtigung und Einzug. Wir nehmen ausschließlich Studenten (m) auf.</p>
     <div class="contact">
@@ -410,25 +429,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <span>VIB – Verein zur Integration und Bildung · Bachstraße 5–7 · 44147 Dortmund</span>
     <span data-i18n="legal">Impressum · Datenschutz</span>
     <span data-i18n="credits">Kartendaten © OpenStreetMap-Mitwirkende · Fahrplandaten VRR</span>
+    <p class="credits"><span data-i18n="photos">Beispielfotos via Wikimedia Commons</span>:
+      <a href="https://commons.wikimedia.org/wiki/File:Renoviertes_Haus_in_der_Brunnenstra%C3%9Fe_-_panoramio.jpg">Brunnenstraße</a> (Sebastian „sebrem“ B., CC BY-SA 3.0) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg">Zimmer</a> (Sgroey, CC BY 4.0) ·
+      <a href="https://commons.wikimedia.org/wiki/File:ZI_Bibliothek_Lesesaal_Tische.jpg">Arbeitstische</a> (ZI-Photothek, CC BY-SA 4.0) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Students_in_the_dining_hall_of_Universidad_de_Oriente,_Nueva_Esparta_campus,_Venezuela.jpg">Speisesaal</a> (Wilfredor, CC0, Ausschnitt) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Common_Room_2.jpg">Gemeinschaftsraum</a> (Re-imagining ENG, CC BY-SA 4.0) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Freiburg-_Studenten_im_Studentenhochhaus_bei_Diskussion_im_Zimmer_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._068337a.jpeg">Gemeinsam lernen</a> (Willy Pragher, Landesarchiv BW, CC BY 4.0)</p>
   </div>
 </footer>
 
 <script>
 const T={
- note:{tr:"Taslak · Fotoğraflar, yetkili kişi ve telefon numarası henüz yer tutucudur",en:"Mockup draft · Photos, contact person and phone number are placeholders"},
+ note:{tr:"Taslak · Fotoğraflar örnektir; yetkili kişi ve telefon numarası henüz yer tutucudur",en:"Mockup draft · Photos are samples; contact person and phone number are placeholders"},
  nav1:{tr:"İmkânlar",en:"What we offer"}, nav2:{tr:"Eğitim ve İnanç",en:"Study and Faith"}, nav3:{tr:"İçeriden",en:"Inside"}, nav4:{tr:"Konum",en:"Location"}, nav5:{tr:"İletişim",en:"Contact"},
  cta:{tr:"Yer talep et",en:"Request a place"}, cta2:{tr:"Üniversiteye yolu gör",en:"See your route to uni"},
  who:{tr:"Üniversitede okuyan genç erkekler için",en:"For young men at university"},
  h1:{tr:"Öğrencilik yıllarında yuvan. <span>Dortmund’un tam merkezinde.</span>",en:"Your home while you study. <span>Right in Dortmund.</span>"},
  herosub:{tr:"Oda, çalışma masası, günde üç öğün yemek ve yurtta din dersleri; hepsi sabit bir aylık ücrete. Bachstraße 5–7, Ana Tren İstasyonu’na 13&nbsp;dakika.",en:"A room, a desk, three meals a day and theology classes in the house, all for one flat monthly fee. Bachstraße 5–7, 13&nbsp;minutes to Dortmund main station."},
- ph0:{tr:"Yurdun dış görünümü",en:"The dorm from outside"}, soon:{tr:"Fotoğraf eklenecek",en:"Photo coming soon"},
+ ph0:{tr:"Nordstadt’ta eski bir bina",en:"A period building in the Nordstadt"}, ex:{tr:"Örnek fotoğraf",en:"Sample photo"},
+ photos:{tr:"Örnek fotoğraflar, Wikimedia Commons",en:"Sample photos via Wikimedia Commons"},
+ "gal-sub":{tr:"Kendi fotoğraflarımız gelene kadar, bizde yaşamayı hayal edebilmen için serbest lisanslı örnek resimler gösteriyoruz.",en:"Until our own photos are ready, these freely licensed sample pictures give you an idea of life here."},
  "offer-h":{tr:"Her şey dahil. Sen derslerine odaklan.",en:"Everything included. You focus on your studies."},
- permonth:{tr:"aylık",en:"per month"},
- f1:{tr:"Sabit aylık ücret, ayrıca yan gider hesabı yok. <span class=\"todo\">[Neyin dahil olduğu eklenecek]</span>",en:"One flat fee, no separate utility bills. <span class=\"todo\">[Add what is included]</span>"},
- meals:{tr:"öğün yemek, her gün",en:"meals a day"}, f2:{tr:"Yurtta pişirilir, birlikte yenir.",en:"Cooked in the house and eaten together."},
- m1:{tr:"Kahvaltı",en:"Breakfast"}, m2:{tr:"Öğle yemeği",en:"Lunch"}, m3:{tr:"Akşam yemeği",en:"Dinner"},
- f3h:{tr:"Ders ve dinlenme",en:"Study and sleep"},
- f3:{tr:"Ders çalışma masaları, yatak odaları ve ortak alanlar. <span class=\"todo\">[Oda kapasitesi, Wi-Fi eklenecek]</span>",en:"Desks for studying, bedrooms and common rooms. <span class=\"todo\">[Add room occupancy, Wi-Fi]</span>"},
+ "offer-sub":{tr:"Ayda tek bir ücret ve günlük hayatın düzende: yemek, çalışma yeri ve dersler buna dahil.",en:"One fee a month and daily life is sorted: meals, a place to study and classes are part of it."},
+ "rc-h":{tr:"Aylık ücretine dahil olanlar",en:"What your monthly fee covers"},
+ r1:{tr:"Çalışma masalı odada yer",en:"A place in a room with a desk"}, r2:{tr:"Kahvaltı, öğle ve akşam yemeği",en:"Breakfast, lunch and dinner"}, r3:{tr:"Yurtta din dersleri",en:"Theology classes in the house"}, r4:{tr:"Yan giderler",en:"Utilities"},
+ incl:{tr:"dahil",en:"included"}, total:{tr:"Aylık sabit ücret",en:"Flat fee per month"},
+ "rc-note":{tr:"[Kesin kapsam, oda kapasitesi, Wi-Fi ve tutar teyit edilecek]",en:"[Confirm exact services, room occupancy, Wi-Fi and amount]"},
  "faith-h":{tr:"Üniversiteden dönünce gün bitmiyor.",en:"The day doesn’t end after lectures."},
  "faith-sub":{tr:"Üniversite eğitiminin yanında dinini de daha yakından tanırsın. Yurtta bir İslam ilahiyatçısı sana destek olur.",en:"Alongside your degree, you get to know your faith better. An Islamic theologian in the house is there for you."},
  "th-h":{tr:"Yurtta ilahiyatçı",en:"A theologian in the house"},
@@ -439,13 +466,13 @@ const T={
  d1:{tr:"Yurtta kahvaltı",en:"Breakfast in the house"}, d2:{tr:"Üniversitede dersler",en:"Lectures at university"}, d3:{tr:"Öğle veya akşam yemeği",en:"Lunch or dinner"}, d4:{tr:"İlahiyatçı ile ders",en:"Class with the theologian"}, d5:{tr:"Masalarda ders çalışma saati",en:"Study time at the desks"},
  time:{tr:"[Saat]",en:"[Time]"},
  "gal-h":{tr:"Bizde böyle yaşarsın.",en:"This is how you’ll live."},
- ph1:{tr:"Dış görünüm",en:"Outside"}, ph2:{tr:"Çalışma masaları",en:"Desks"}, ph3:{tr:"Yatak odası",en:"Bedroom"}, ph4:{tr:"Yemekhane",en:"Dining room"}, ph5:{tr:"Ortak salon",en:"Common room"},
- "loc-k":{tr:"Konum ve ulaşım",en:"Location and transport"}, "loc-h":{tr:"Nerede okuyorsun?",en:"Where do you study?"},
+ ph2:{tr:"Çalışma masaları",en:"Desks"}, ph3:{tr:"Yatak odası",en:"Bedroom"}, ph4:{tr:"Yemekhane",en:"Dining room"}, ph5:{tr:"Ortak salon",en:"Common room"}, ph6:{tr:"Birlikte ders çalışmak",en:"Studying together"},
+ "loc-h":{tr:"Nerede okuyorsun?",en:"Where do you study?"},
  "loc-sub":{tr:"Üniversiteni seç; hafta içi sabahları kapıdan en hızlı bağlantıyı gör.",en:"Pick your university to see the fastest connection from the front door on a weekday morning."},
- uni:{tr:"Üniversite",en:"University"}, conn:{tr:"Bağlantı",en:"Connection"},
+ uni:{tr:"Üniversite",en:"University"}, board:{tr:"Kalkış Bachstraße",en:"From Bachstraße"},
  src:{tr:"Kaynak: VRR sefer bilgisi, hafta içi saat 7–8. Kapıdan kapıya; yürüyüş ve bekleme dahil, yuvarlanmıştır.",en:"Source: VRR journey planner, weekdays 7–8 am. Door to door including walking and waiting, rounded."},
  tab1:{tr:"Üniversiteye yol",en:"Route to uni"}, tab2:{tr:"Duraklar",en:"Stops"}, near:{tr:"Yakındaki duraklar",en:"Stops nearby"},
- "mv-k":{tr:"Yerleşme",en:"Moving in"}, "mv-h":{tr:"Üç adımda yerin hazır.",en:"Three steps to your place."},
+ "mv-h":{tr:"Üç adımda yerin hazır.",en:"Three steps to your place."},
  s1h:{tr:"Talep gönder",en:"Send a request"}, s1:{tr:"Formdan veya WhatsApp’tan yurt yönetimine ne zamandan itibaren yer aradığını yaz.",en:"Tell the dorm management via the form or WhatsApp when you need a place."},
  s2h:{tr:"Yurdu gez",en:"Visit"}, s2:{tr:"Bir randevu ayarlarsınız. Odaları ve yurdu görür, sorularını sorarsın.",en:"You arrange a visit, see the rooms and the house and ask your questions."},
  s3h:{tr:"Taşın",en:"Move in"}, s3:{tr:"Yer boşsa sözleşmeyi ve taşınma gününü konuşursunuz.",en:"If a place is free, you agree on the contract and your moving day."},
@@ -464,20 +491,18 @@ const T={
 const MSG={de:"Selam, ich fange im Sommersemester an der TU Dortmund an und suche ab März einen Platz. Kann ich vorher vorbeikommen und mir alles ansehen?",
  tr:"Selamün aleyküm, yaz döneminde TU Dortmund’da okumaya başlıyorum ve Mart’tan itibaren yer arıyorum. Önceden gelip yurdu görebilir miyim?",
  en:"Hi, I’m starting at TU Dortmund in the summer semester and need a place from March. Can I come by and have a look first?"};
-// words used in generated parts
 const L={
- de:{min:"Min.",walk:"Fuß",onfoot:"zu Fuß",km:"ca. 1 km",to:x=>`Bis „${x}“`,dest:(n,s)=>`Bis ${n}, ${s}`,hbf:"Zum Hauptbahnhof",stopTo:x=>`Zur Haltestelle ${x}`,fh:"Zur FH, Sonnenstraße 96",
-     every:"6 Min., alle 15 Min.",change:"dort umsteigen",approx5:"ca. 5 Min.",alt462:"alternativ Bus 462",re:"ca. 10 Min., z. B. RE11",alt:"alternativ U49, oder U41 ab Münsterstraße",regional:"Fern- und Regionalverkehr",other:"Andere Hochschule",home:"Wohnheim"},
- tr:{min:"dk.",walk:"Yürü",onfoot:"yürüme",km:"yakl. 1 km",to:x=>`„${x}“ durağına kadar`,dest:(n,s)=>`Hedef: ${n}, ${s}`,hbf:"Ana istasyona (Hbf) yürü",stopTo:x=>`${x} durağına yürü`,fh:"FH’ye yürü, Sonnenstraße 96",
-     every:"6 dk., 15 dakikada bir",change:"burada aktarma yap",approx5:"yakl. 5 dk.",alt462:"alternatif: 462 otobüsü",re:"yakl. 10 dk., örn. RE11",alt:"alternatif: U49 ya da Münsterstraße’den U41",regional:"Şehirlerarası ve bölgesel trenler",other:"Başka bir üniversite",home:"Yurt"},
- en:{min:"min",walk:"Walk",onfoot:"on foot",km:"approx. 1 km",to:x=>`To “${x}”`,dest:(n,s)=>`To ${n}, ${s}`,hbf:"Walk to the main station",stopTo:x=>`Walk to the ${x} stop`,fh:"Walk to the FH, Sonnenstraße 96",
-     every:"6 min, every 15 min",change:"change here",approx5:"approx. 5 min",alt462:"or bus 462",re:"approx. 10 min, e.g. RE11",alt:"or U49, or U41 from Münsterstraße",regional:"Long-distance and regional trains",other:"Other university",home:"Dorm"},
+ de:{min:"Min.",walk:"Fuß",onfoot:"zu Fuß",km:"ca. 1 km",to:x=>`Bis „${x}“`,dest:(n,s)=>`${n} · ${s}`,hbf:"Zum Hauptbahnhof",stopTo:x=>`Zur Haltestelle ${x}`,fh:"Zur FH, Sonnenstraße 96",
+     every:"6 Min., alle 15 Min.",change:"dort umsteigen",approx5:"ca. 5 Min.",alt462:"alternativ Bus 462",re:"ca. 10 Min., z. B. RE11",alt:"alternativ U49, oder U41 ab Münsterstraße",regional:"Fern- und Regionalverkehr",other:"Andere Hochschule",home:"Bachstraße"},
+ tr:{min:"dk.",walk:"Yürü",onfoot:"yürüme",km:"yakl. 1 km",to:x=>`„${x}“ durağına kadar`,dest:(n,s)=>`${n} · ${s}`,hbf:"Ana istasyona (Hbf) yürü",stopTo:x=>`${x} durağına yürü`,fh:"FH’ye yürü, Sonnenstraße 96",
+     every:"6 dk., 15 dakikada bir",change:"burada aktarma yap",approx5:"yakl. 5 dk.",alt462:"alternatif: 462 otobüsü",re:"yakl. 10 dk., örn. RE11",alt:"alternatif: U49 ya da Münsterstraße’den U41",regional:"Şehirlerarası ve bölgesel trenler",other:"Başka bir üniversite",home:"Bachstraße"},
+ en:{min:"min",walk:"Walk",onfoot:"on foot",km:"approx. 1 km",to:x=>`To “${x}”`,dest:(n,s)=>`${n} · ${s}`,hbf:"Walk to the main station",stopTo:x=>`Walk to the ${x} stop`,fh:"Walk to the FH, Sonnenstraße 96",
+     every:"6 min, every 15 min",change:"change here",approx5:"approx. 5 min",alt462:"or bus 462",re:"approx. 10 min, e.g. RE11",alt:"or U49, or U41 from Münsterstraße",regional:"Long-distance and regional trains",other:"Other university",home:"Bachstraße"},
 };
 const META={ov:{z:14,x0:8528.418133333333,y0:5446.372074623626,w:955,h:880},near:{z:16,x0:34123.776,y0:21785.341981146346,w:839,h:1124}};
 function pos(m,lat,lon){const n=2**m.z,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n;
   return{px:(x-m.x0)*256,py:(y-m.y0)*256,l:((x-m.x0)*256/m.w*100)+"%",t:((y-m.y0)*256/m.h*100)+"%"}}
 const HOME=[51.52523,7.45591];
-// step: [kind, chip label (null = walk), text(l), sub(l)]
 const UNIS=[
  {id:"tu",n:"TU Dortmund",s:"Campus Nord",min:25,at:[51.492891,7.416033],
   steps:[["walk",null,l=>l.hbf,l=>l.km],["s","S1",l=>l.to("Dortmund Universität S"),l=>l.every]]},
@@ -506,9 +531,9 @@ const sOf=u=>u.s||L[lang].regional;
 function addPin(box,m,at,cls,label){const p=pos(m,...at),el=document.createElement("div");el.className="pin "+cls+(p.px/m.w>0.55?" flip":"");el.style.left=p.l;el.style.top=p.t;el.innerHTML=`<i></i><b>${label}</b>`;box.appendChild(el);return el}
 const ov=$("#map-ov"),near=$("#map-near");
 UNIS.forEach(u=>{if(u.at&&u.id!=="hbf")u.pin=addPin(ov,META.ov,u.at,"uni-pin",u.n+" · "+u.s)});
-const homePin=addPin(ov,META.ov,HOME,"home","Wohnheim");
+addPin(ov,META.ov,HOME,"home","Bachstraße");
 STOPS.forEach(s=>addPin(near,META.near,s.at,"stop"+(s.l.every(x=>x[0]==="b")?" busonly":""),s.n));
-addPin(near,META.near,HOME,"home","Bachstr. 5–7");
+addPin(near,META.near,HOME,"home","Bachstraße 5–7");
 document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.de=el.innerHTML});
 
 function renderLists(){
@@ -518,7 +543,6 @@ function renderLists(){
   const sel=$("#f-uni").selectedIndex;
   $("#f-uni").innerHTML=UNIS.filter(u=>u.id!=="hbf").map(u=>`<option>${u.n} (${u.s})</option>`).join("")+`<option>${l.other}</option>`;
   $("#f-uni").selectedIndex=sel<0?0:sel;
-  homePin.querySelector("b").textContent=l.home;
   select(current);
 }
 function select(id){
@@ -527,7 +551,7 @@ function select(id){
   UNIS.forEach(x=>x.pin&&x.pin.classList.toggle("on",x===u));
   $("#route-name").textContent=l.dest(u.n,sOf(u));
   $("#route-min").textContent=`${u.min} ${l.min}`;
-  $("#route-steps").innerHTML=u.steps.map(([k,c,t,s])=>{const sub=s(l);return `<div class="row">${chip(k,c||l.walk)}<div class="main"><div class="t1">${t(l)}</div>${sub?`<div class="t2">${sub}</div>`:""}</div></div>`}).join("");
+  $("#route-steps").innerHTML=u.steps.map(([k,c,t,s])=>{const sub=s(l);return `<div class="st">${chip(k,c||l.walk)}<div><div class="t1">${t(l)}</div>${sub?`<div class="t2">${sub}</div>`:""}</div></div>`}).join("");
   const line=$("#route-line");
   if(u.at){const a=pos(META.ov,...HOME),b=pos(META.ov,...u.at);line.setAttribute("x1",a.px);line.setAttribute("y1",a.py);line.setAttribute("x2",b.px);line.setAttribute("y2",b.py);line.style.display=""}
   else line.style.display="none";
