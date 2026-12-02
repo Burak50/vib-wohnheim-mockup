@@ -1,0 +1,642 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body>
+<title>VIB Studentenwohnheim Dortmund</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2190-2199,U+2212}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-ext-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Barlow Semi Condensed";src:url(fonts/barlow-semi-condensed-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:"Doto";src:url(fonts/doto-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Doto";src:url(fonts/doto-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+0000-00FF}
+/* Layout: Apple foundations (system type, inset lists, contrast) + three things from the house's own world:
+   a Dortmund street sign, a departure board, and an 8-point star pattern in the one dark band.
+   Contrast (light): ink #18181b on #fff 17:1 · secondary #6b6b70 on #fff 5.3:1 · copper #9c4310 on #fff 6.4:1 · amber #ffb020 on #111 10:1 */
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --fill:#ffffff; --sep:rgba(60,60,67,.18);
+  --label:#18181b; --label2:#6b6b70; --tint:#9c4310; --tint-fill:rgba(156,67,16,.09);
+  --glass:rgba(255,255,255,.74); --todo:#6b6b70;
+  --ubahn:#0a5fd6; --sbahn:#2f7d32; --bus:#8a3fb5; --re:#c62828;
+  --sign:#1d4f9c; --board:#111111; --amber:#ffb020; --night:#1b1612; --night-fg:#f3ece4;
+  --font:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --din:"Barlow Semi Condensed","DIN Alternate","Arial Narrow",sans-serif;
+  --dot:"Doto",ui-monospace,"SF Mono",Menlo,monospace;
+  --r-l:10px; --r-m:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.14);
+  --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
+  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
+  --board:#0b0b0b; --night:#16110d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --label:#f5f5f7; --label2:#a1a1a6; --tint:#ff9f5c; --tint-fill:rgba(255,159,92,.14);
+  --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
+  --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
+  --board:#0b0b0b; --night:#16110d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--label);font:400 17px/1.5 var(--font);letter-spacing:-.01em;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.015em}
+h1,h2{font-family:var(--din);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,58px);line-height:1}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{padding-block:104px}
+.kick{font:700 14px/1 var(--din);letter-spacing:.12em;text-transform:uppercase;color:var(--tint);margin-bottom:14px}
+.sec.alt{background:var(--bg2)}
+.sub{color:var(--label2);font-size:20px;line-height:1.45;max-width:33em;margin-top:14px}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px;border-radius:8px}
+.todo{color:var(--tint);font:600 .8em/1.3 var(--font);border:1px dashed currentColor;border-radius:3px;padding:0 .35em;white-space:nowrap;font-style:normal}
+
+/* glass navigation bar: the only translucent layer */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--sep)}
+.bar .wrap{display:flex;align-items:center;gap:24px;min-height:52px}
+.brand{font-weight:700;font-size:17px;text-decoration:none;color:var(--label);display:flex;align-items:center;gap:8px}
+.brand .logo{width:28px;height:28px;border-radius:4px;border:1.5px dashed var(--tint);display:grid;place-items:center;font-size:8px;color:var(--tint);font-weight:600}
+.bar nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.bar nav a{color:var(--label);opacity:.8;text-decoration:none;padding-block:14px}
+.bar nav a:hover{opacity:1}
+.bar .btn{padding:8px 16px;min-height:34px;font-size:14px}
+.lang{display:flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px}
+.lang button{border:0;background:none;font:600 12px/1 var(--font);color:var(--label);min-width:36px;min-height:30px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+@media (max-width:860px){.bar nav{display:none}.lang{margin-left:auto}}
+@media (max-width:400px){.bar .cta-top{display:none}}
+.note{font-size:13px;color:var(--label2);text-align:center;padding:8px 16px;background:var(--bg2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:12px 22px;border-radius:5px;border:0;
+  font:600 17px/1 var(--font);text-decoration:none;cursor:pointer;background:var(--tint);color:var(--bg)}
+.btn.tinted{background:var(--tint-fill);color:var(--tint)}
+.btn:active{opacity:.75}
+.btn:hover{filter:brightness(1.12)}
+.more{font-weight:600;color:var(--label);text-decoration:none;border-bottom:1.5px solid var(--tint);padding-bottom:2px}
+.more:hover{color:var(--tint)}
+
+/* hero: text left, photo right with a real street sign on it */
+.hero{padding-block:64px 88px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,86px);line-height:.95;letter-spacing:-.015em}
+.hero h1 span{color:var(--tint)}
+.hero .sub{font-size:clamp(18px,1.9vw,21px);margin-top:24px}
+.who{font-size:15px;font-weight:600;color:var(--tint);margin-bottom:16px}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:32px}
+.hero-photo{position:relative;min-width:0}
+.hero-photo .photo{aspect-ratio:4/5;max-height:560px;width:100%}
+.hero-map{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:839/1124;background:var(--bg2)}
+.hero-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46.7% 41.8%;filter:grayscale(.85) contrast(1.05)}
+.hero-map .you{position:absolute;left:46.7%;top:41.8%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--tint);border:4px solid #fff;box-shadow:0 0 0 10px rgba(156,67,16,.22)}
+.hero-map .attr{right:8px;bottom:8px}
+.hero-map .walk{position:absolute;left:12px;bottom:12px;background:#fff;color:#18181b;font-size:13px;font-weight:600;padding:7px 10px;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.18);max-width:calc(100% - 130px)}
+.street{position:absolute;left:-22px;top:34px;z-index:2;transform:rotate(-2.5deg);background:var(--sign);color:#fff;border-radius:6px;padding:5px;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);font-family:var(--din);font-weight:600;letter-spacing:.01em}
+.street span{display:block;border:2.5px solid #fff;border-radius:4px;padding:6px 18px 4px;font-size:clamp(26px,3vw,36px);line-height:1}
+.street small{display:block;font-size:13px;text-align:right;padding:3px 6px 0;opacity:.9;letter-spacing:.04em}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo .photo{aspect-ratio:4/3}.hero-map{aspect-ratio:4/3}.street{left:12px;top:-18px}}
+
+.photo{position:relative;border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--label2);font-size:15px;font-weight:600;text-align:center;padding:16px;min-width:0;max-width:100%;
+  background:var(--bg2);outline:1.5px dashed var(--sep);outline-offset:-10px}
+.photo small{font-weight:400;font-size:13px}
+.sec.alt .photo{background:var(--fill)}
+
+figure.photo{margin:0;padding:0;outline:none;background:var(--bg2)}
+figure.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figure.photo figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+figure.photo figcaption small{font-weight:400;opacity:.85;margin-left:4px;font-size:12px}
+.sv{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:var(--tint);text-decoration:none;padding-block:6px}
+.sv:hover{text-decoration:underline}
+.credits{font-size:11px;line-height:1.5;color:var(--label2);max-width:100%}
+.credits a{color:inherit}
+
+/* offer as a price list */
+.offer{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+@media (max-width:820px){.offer{grid-template-columns:1fr;gap:28px}}
+.receipt{background:var(--fill);border-radius:var(--r-l);padding:clamp(18px,4vw,28px) clamp(16px,4vw,28px) 22px;font-variant-numeric:tabular-nums}
+.receipt h3{font-size:15px;font-weight:600;color:var(--label2);letter-spacing:0;margin-bottom:10px}
+.receipt ul{list-style:none;margin:0;padding:0}
+.receipt li{display:flex;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--sep)}
+.receipt li span:first-child{flex:0 1 auto;min-width:0}
+.receipt li i{flex:1;border-bottom:2px dotted var(--sep);transform:translateY(-4px)}
+.receipt li b{font-weight:500;color:var(--label2);flex:none}
+.receipt .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:18px}
+.receipt .sum span{font-weight:600}
+.receipt .sum b{white-space:nowrap;font-size:44px;letter-spacing:-.03em;line-height:1;color:var(--tint)}
+.receipt .fine{font-size:13px;margin-top:10px}
+
+/* the one dark band: faith & study, with an 8-point star tiling */
+.night{background:var(--night);color:var(--night-fg);position:relative;overflow:hidden}
+.night::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ff9f5c' stroke-width='1.4'%3E%3Cpath d='M36 14 42.4 29.6 58 36 42.4 42.4 36 58 29.6 42.4 14 36 29.6 29.6Z'/%3E%3Crect x='20.5' y='20.5' width='31' height='31' transform='rotate(45 36 36)'/%3E%3Crect x='20.5' y='20.5' width='31' height='31'/%3E%3Cpath d='M0 0 14 0M58 0 72 0M0 72 14 72M58 72 72 72M0 0 0 14M0 58 0 72M72 0 72 14M72 58 72 72'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.night .wrap{position:relative}
+.night .sub{color:rgba(243,236,228,.78)}
+.faith{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.faith h3{font-size:22px;margin-bottom:8px;color:#ffb47e}
+.faith p{color:rgba(243,236,228,.82)}
+.faith .todo{color:rgba(243,236,228,.6)}
+.faith .blk+.blk{margin-top:28px}
+.day{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,236,228,.18)}
+.day li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(243,236,228,.18)}
+.day small{font-variant-numeric:tabular-nums;color:rgba(243,236,228,.6);font-size:14px;min-width:64px}
+.day li.hl{color:#ffb47e;font-weight:600}
+@media (max-width:820px){.faith{grid-template-columns:1fr;gap:36px}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px;margin-top:40px}
+.frame{border:1px solid var(--sep);border-radius:4px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(60,60,67,.08) 9px 10px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:14px;font-weight:600;font-size:15px}
+.frame small{font-weight:400;color:var(--label2);font-size:13px}
+.gallery .frame:first-child{grid-row:span 2}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}.gallery .frame:first-child{grid-column:span 2;grid-row:auto}}
+
+/* grouped inset list (iOS) */
+.list{background:var(--fill);border-radius:var(--r-m);overflow:hidden}
+.sec:not(.alt) .list,.sec:not(.alt) .avatar,.sec:not(.alt) .receipt{background:var(--bg2)}
+.list-h{font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--label2);padding:0 16px 6px}
+.list-f{font-size:13px;color:var(--label2);padding:8px 4px 0}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;position:relative;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
+button.row{cursor:pointer}
+button.row:hover{background:rgba(118,118,128,.1)}
+.row .main{flex:1;min-width:0}
+.row .t1{font-weight:500}
+.row .t2{font-size:15px;color:var(--label2)}
+.row .val{color:var(--label2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{display:flex;align-items:center;gap:2px;height:6px;margin-top:7px;max-width:240px}
+.band i{display:block;height:100%;background:var(--label);border-radius:1px}
+.band i.w{height:0;border-top:2px dotted var(--label2);background:none}
+.row[aria-checked="true"] .band i:not(.w){background:var(--tint)}
+.row .check{width:20px;height:20px;color:var(--tint);visibility:hidden;flex:none}
+.row[aria-checked="true"] .check{visibility:visible}
+.row[aria-checked="true"] .val{color:var(--tint);font-weight:600}
+
+/* location */
+.loc-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:36px;margin-top:44px;align-items:start}
+@media (max-width:900px){.loc-grid{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:28px;min-width:0}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 7px;border-radius:7px;font-size:13px;font-weight:700;color:#fff;flex:none}
+.chip.walk{background:var(--bg2);color:var(--label2)}
+.chip.u{background:var(--ubahn)}.chip.s{background:var(--sbahn)}.chip.b{background:var(--bus)}.chip.re{background:var(--re)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip:not(.walk){color:#000}}
+:root[data-theme="dark"] .chip:not(.walk){color:#000}
+
+/* departure board */
+.board{background:var(--board);color:var(--amber);border-radius:var(--r-m);padding:18px 18px 8px;box-shadow:inset 0 0 0 3px #2a2a2a}
+.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--dot);font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
+  padding-bottom:10px;border-bottom:1px dashed rgba(255,176,32,.35)}
+.board .bh b{font-size:30px;white-space:nowrap}
+.board .dest{font-family:var(--dot);font-weight:700;font-size:15px;letter-spacing:.05em;color:#ffd27a;padding:10px 0 4px;text-transform:uppercase}
+.board .st{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.board .st .t1{color:#f5f5f5;font-weight:500}
+.board .st .t2{color:#a8a8a8;font-size:14px}
+.board .chip{color:#fff}
+.board .chip.walk{background:#2a2a2a;color:#d0d0d0}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(118,118,128,.14);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;font:500 14px/1 var(--font);color:var(--label);min-height:34px;border-radius:8px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--fill);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.map{position:relative;border-radius:var(--r-l);overflow:hidden;max-width:100%;background:var(--fill)}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.pin i{display:block;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #18181b}
+.pin b{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);background:rgba(255,255,255,.95);color:#18181b;font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.pin.flip b{left:auto;right:calc(100% + 6px)}
+.pin.home i{width:24px;height:24px;background:#9c4310;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.home b{background:#1d4f9c;color:#fff;font-family:var(--din);font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pin.uni-pin i{border-color:#9c4310}
+.pin.uni-pin:not(.on) b{display:none}
+.pin.uni-pin.on i{background:#9c4310;width:20px;height:20px;border-color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin.stop i{border-color:#0a5fd6}
+.pin.stop.busonly i{border-color:#8a3fb5}
+.attr{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.85);color:#333;font-size:11px;padding:2px 7px;border-radius:6px}
+.lines{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.lines .chip{min-width:0;height:22px;font-size:12px;padding:0 6px;border-radius:6px}
+.stops-list{margin-top:20px}
+
+/* moving in: one quiet line of three */
+.how-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+.how{list-style:none;margin:0;padding:0;counter-reset:s;border-top:2px solid var(--label)}
+.how li{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:20px 0;border-bottom:1px solid var(--sep)}
+.how li::before{counter-increment:s;content:counter(s);font:700 44px/.9 var(--din);color:var(--tint)}
+.how h3{font-size:21px;margin-bottom:4px}
+.how p{color:var(--label2)}
+@media (max-width:820px){.how-grid{grid-template-columns:1fr;gap:28px}}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}
+@media (max-width:820px){.faq-grid{grid-template-columns:1fr;gap:28px}}
+details{border-bottom:1px solid var(--sep)}
+.faq{border-top:2px solid var(--label)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--tint);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--label2);padding:0 36px 18px 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;margin-top:44px;align-items:start}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.person{display:flex;flex-direction:column;gap:20px;min-width:0}
+.person .head{display:flex;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:6px;background:var(--fill);display:grid;place-items:center;color:var(--label2);flex:none}
+.avatar svg{width:30px;height:30px}
+.person h3{font-size:24px}
+.person .head p{color:var(--label2)}
+form{display:flex;flex-direction:column;gap:22px;min-width:0}
+.field{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;position:relative}
+.field+.field::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
+.field label{width:130px;flex:none;font-weight:500}
+.field input,.field select{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--label);padding:8px 0;text-align:right;outline:none}
+.field select{text-align-last:right;cursor:pointer}
+.field:focus-within,.area:focus-within{background:var(--tint-fill)}
+.area{padding:14px 16px}
+.area label{display:block;font-weight:500;margin-bottom:6px}
+.area textarea{width:100%;border:0;background:none;font:inherit;color:var(--label);resize:vertical;min-height:96px;outline:none}
+.toggle{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:52px;border-top:1px solid var(--sep)}
+.toggle label{flex:1;font-size:15px;color:var(--label2)}
+.switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.switch:checked{background:var(--tint)}
+.switch:checked::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+.sent{background:var(--tint-fill);color:var(--label);border-radius:var(--r-m);padding:14px 16px;font-size:15px}
+@media (max-width:480px){.field{flex-direction:column;align-items:stretch;gap:0;padding:10px 16px}.field label{width:auto;font-size:13px;color:var(--label2)}.field input,.field select{text-align:left;text-align-last:left;padding:4px 0}}
+
+footer{padding-block:28px;font-size:12px;color:var(--label2);background:var(--bg2);border-top:1px solid var(--sep)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+</svg>
+
+<div class="note" data-i18n="note">Entwurf · Alles mit gestricheltem Rahmen fehlt noch und kommt vom Wohnheim</div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">LOGO</span>VIB Wohnheim</a>
+    <nav aria-label="Navigation">
+      <a href="#angebot" data-i18n="nav1">Angebot</a><a href="#studium" data-i18n="nav2">Studium und Glaube</a><a href="#lage" data-i18n="nav4">Weg zur Uni</a><a href="#fragen" data-i18n="nav6">Fragen</a><a href="#kontakt" data-i18n="nav5">Kontakt</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Dil / Language">
+      <button data-lang="de" lang="de" aria-pressed="true">DE</button><button data-lang="tr" lang="tr" aria-pressed="false">TR</button><button data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn cta-top" href="#kontakt" data-i18n="cta">Platz anfragen</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="who" data-i18n="who">Für junge Männer im Studium</p>
+      <h1 data-i18n="h1">Ein Zimmer, drei Mahlzeiten und Leute, <span>die mit dir lernen.</span></h1>
+      <p class="sub" data-i18n="herosub">Ein Wohnheim in der Dortmunder Nordstadt. Du isst mit den anderen am selben Tisch, lernst abends nicht allein im Zimmer und hast einen Theologen im Haus, der Zeit für deine Fragen hat. Alles für eine feste Pauschale im Monat.</p>
+      <div class="actions"><a class="btn" href="#kontakt" data-i18n="cta">Platz anfragen</a><a class="more" href="#lage" data-i18n="cta2">Wie lange brauche ich zur Uni?</a></div>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-map"><img src="map-near.jpg" alt="Karte der Bachstraße in der Dortmunder Nordstadt"><span class="you" aria-hidden="true"></span><span class="walk" data-i18n="herowalk">430 m bis zur U47 · 1 km bis zum Hauptbahnhof</span><span class="attr">© OpenStreetMap</span></div>
+      <div class="street" aria-label="Bachstraße 5–7, 44147 Dortmund"><span>Bachstraße 5–7</span><small>44147 DORTMUND</small></div>
+      <a class="sv" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.52523,7.45591" target="_blank" rel="noopener" data-i18n="sv">Das echte Haus in Google Street View ansehen ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="angebot">
+  <div class="wrap offer">
+    <div>
+      <p class="kick" data-i18n="nav1">Angebot</p>
+      <h2 data-i18n="offer-h">Alles drin. Du kümmerst dich ums Studium.</h2>
+      <p class="sub" data-i18n="offer-sub">Eine Pauschale im Monat, und der Alltag ist geregelt: Essen, Lernplatz und Unterricht gehören dazu.</p>
+    </div>
+    <div class="receipt">
+      <h3 data-i18n="rc-h">Das ist in deiner Pauschale drin</h3>
+      <ul>
+        <li><span data-i18n="r1">Platz im Zimmer mit Arbeitstisch</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r2">Frühstück, Mittag- und Abendessen</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r3">Theologieunterricht im Haus</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span data-i18n="r4">Nebenkosten</span><i></i><b data-i18n="incl">inklusive</b></li>
+        <li><span>WLAN</span><i></i><b><span class="todo">[TODO]</span></b></li>
+        <li><span data-i18n="r6">Zimmerbelegung</span><i></i><b><span class="todo" data-i18n="r6v">[TODO 2er/3er?]</span></b></li>
+      </ul>
+      <div class="sum"><span data-i18n="total">Pauschale pro Monat</span><b>~300 €</b></div>
+      <p class="fine"><span class="todo" data-i18n="rc-note">[TODO Betrag und Kaution bestätigen]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="studium">
+  <div class="wrap">
+    <p class="kick" style="color:#ffb47e" data-i18n="nav2">Studium und Glaube</p>
+    <h2 data-i18n="faith-h">Nach der Uni ist der Tag nicht vorbei.</h2>
+    <p class="sub" data-i18n="faith-sub">Neben dem Studium lernst du bei uns auch deinen Glauben besser kennen. Ein islamischer Theologe steht dir im Haus zur Seite.</p>
+    <div class="faith">
+      <div>
+        <div class="blk"><h3 data-i18n="th-h">Theologe im Haus</h3>
+          <p data-i18n="th">Ein islamischer Theologe begleitet die Bewohner, gibt Unterricht und ist Ansprechpartner für Fragen zu Glaube und Alltag.</p></div>
+        <div class="blk"><h3 data-i18n="plan-h">Unterricht nach Plan</h3>
+          <p data-i18n="plan">Der Theologieunterricht findet nach einem festen Plan statt, passend zu den Vorlesungszeiten. <span class="todo">[TODO Wochenplan, Themen]</span></p></div>
+        <div class="blk"><h3 data-i18n="pray-h">Gebet im Haus</h3>
+          <p><span class="todo" data-i18n="pray">[TODO gemeinsames Gebet bestätigen]</span></p></div>
+      </div>
+      <div>
+        <h3 data-i18n="day-h">So sieht ein Tag aus</h3>
+        <ol class="day">
+          <li><small><span class="todo" data-i18n="time">[TODO]</span></small><span data-i18n="d1">Frühstück im Haus</span></li>
+          <li><small><span class="todo" data-i18n="time">[TODO]</span></small><span data-i18n="d2">Vorlesungen an der Uni</span></li>
+          <li><small><span class="todo" data-i18n="time">[TODO]</span></small><span data-i18n="d3">Mittag- oder Abendessen</span></li>
+          <li class="hl"><small><span class="todo" data-i18n="time">[TODO]</span></small><span data-i18n="d4">Unterricht beim Theologen</span></li>
+          <li><small><span class="todo" data-i18n="time">[TODO]</span></small><span data-i18n="d5">Lernzeit an den Arbeitstischen</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="einblicke">
+  <div class="wrap">
+    <p class="kick" data-i18n="nav3">Das Haus</p>
+    <h2 data-i18n="gal-h">Hier fehlen noch echte Fotos.</h2>
+    <p class="sub" data-i18n="gal-sub">Wir zeigen keine Fotos von fremden Wohnheimen. Sobald Bilder aus der Bachstraße da sind, kommen sie in diese Rahmen.</p>
+    <div class="gallery">
+      <div class="frame"><span class="todo">[TODO Foto]</span><span data-i18n="ph3">Zimmer mit Schreibtischen</span></div>
+      <div class="frame"><span class="todo">[TODO Foto]</span><span data-i18n="ph2">Eingang Bachstraße</span></div>
+      <div class="frame"><span class="todo">[TODO Foto]</span><span data-i18n="ph4">Speisesaal</span></div>
+      <div class="frame"><span class="todo">[TODO Foto]</span><span data-i18n="ph5">Unterrichtsraum</span></div>
+      <div class="frame"><span class="todo">[TODO Foto]</span><span data-i18n="ph6">Gemeinsam lernen</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lage">
+  <div class="wrap">
+    <p class="kick" data-i18n="nav4">Weg zur Uni</p>
+    <h2 data-i18n="loc-h">Wo studierst du?</h2>
+    <p class="sub" data-i18n="loc-sub">Wähle deine Hochschule und sieh die schnellste Verbindung ab Haustür an einem Werktagmorgen.</p>
+    <div class="loc-grid">
+      <div class="side">
+        <div>
+          <p class="list-h" id="uni-h" data-i18n="uni">Hochschule</p>
+          <div class="list" role="radiogroup" aria-labelledby="uni-h" id="unis"></div>
+        </div>
+        <div>
+          <div class="board" aria-live="polite">
+            <div class="bh"><span data-i18n="board">Ab Bachstraße</span><b id="route-min"></b></div>
+            <div class="dest" id="route-name"></div>
+            <div id="route-steps"></div>
+          </div>
+          <p class="list-f" data-i18n="src">Quelle: VRR-Fahrplanauskunft, Werktag 7–8 Uhr. Tür zu Tür mit Fußwegen und Wartezeit, gerundet.</p>
+        </div>
+      </div>
+      <div style="min-width:0">
+        <div class="seg" role="tablist" aria-label="Karte">
+          <button role="tab" id="tab-ov" aria-selected="true" aria-controls="map-ov" data-i18n="tab1">Weg zur Uni</button>
+          <button role="tab" id="tab-near" aria-selected="false" aria-controls="map-near" data-i18n="tab2">Haltestellen</button>
+        </div>
+        <div class="map" id="map-ov" role="tabpanel" aria-labelledby="tab-ov">
+          <img src="map-overview.jpg" width="955" height="880" alt="Dortmund: Wohnheim und Hochschulen / yurt ve üniversiteler / dorm and universities">
+          <svg viewBox="0 0 955 880" preserveAspectRatio="none" aria-hidden="true"><line id="route-line" stroke="#9c4310" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/></svg>
+          <div class="attr">© OpenStreetMap</div>
+        </div>
+        <div class="map" id="map-near" role="tabpanel" aria-labelledby="tab-near" hidden>
+          <img src="map-near.jpg" width="839" height="1124" alt="Bachstraße: Haltestellen / duraklar / stops">
+          <div class="attr">© OpenStreetMap</div>
+        </div>
+        <div class="stops-list">
+          <p class="list-h" data-i18n="near">Haltestellen in der Nähe</p>
+          <div class="list" id="stops"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="how-grid">
+    <div><p class="kick" data-i18n="mv-k">Einziehen</p><h2 data-i18n="mv-h">Drei Schritte bis zu deinem Schlüssel.</h2></div>
+    <ol class="how">
+      <li><div><h3 data-i18n="s1h">Schreib uns</h3><p data-i18n="s1">Über das Formular unten oder per WhatsApp. Sag kurz, wo du studierst und ab wann du einen Platz brauchst.</p></div></li>
+      <li><div><h3 data-i18n="s2h">Komm vorbei</h3><p data-i18n="s2">Ihr macht einen Termin aus. Du siehst Zimmer, Speisesaal und Unterrichtsraum und lernst die Wohnheimleitung kennen. Eltern dürfen gern mitkommen.</p></div></li>
+      <li><div><h3 data-i18n="s3h">Zieh ein</h3><p data-i18n="s3">Ist ein Platz frei, besprecht ihr Vertrag und Einzugstag.</p></div></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fragen">
+  <div class="wrap faq-grid">
+    <div><p class="kick" data-i18n="faq-k">Fragen</p><h2 data-i18n="faq-h">Was Eltern und Studenten uns fragen.</h2></div>
+    <div class="faq">
+      <details open><summary data-i18n="q1">Wer kann hier wohnen?</summary><p><span data-i18n="a1">Junge Männer, die an einer Hochschule in Dortmund oder Umgebung studieren. Wir nehmen ausschließlich Studenten auf.</span></p></details>
+      <details><summary data-i18n="q2">Kann ich mir das Haus vorher ansehen?</summary><p><span data-i18n="a2">Ja. Schreib uns, dann macht ihr einen Termin aus. Das geht auch zusammen mit deinen Eltern.</span></p></details>
+      <details><summary data-i18n="q3">Gibt es Bewerbungsfristen?</summary><p><span class="todo" data-i18n="a3">[TODO laufend oder zum Semesterstart?]</span></p></details>
+      <details><summary data-i18n="q4">Ist der Unterricht Pflicht?</summary><p><span class="todo" data-i18n="a4">[TODO Teilnahme klären]</span></p></details>
+      <details><summary data-i18n="q5">Wie lange kann ich bleiben?</summary><p><span class="todo" data-i18n="a5">[TODO Vertragsdauer, Kündigungsfrist]</span></p></details>
+      <details><summary data-i18n="q6">Bekomme ich eine Meldebescheinigung?</summary><p><span class="todo" data-i18n="a6">[TODO Wohnungsgeberbestätigung klären]</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kontakt">
+  <div class="wrap">
+    <p class="kick" data-i18n="nav5">Kontakt</p>
+    <h2 data-i18n="ct-h">Frag einfach. Auf Deutsch oder Türkisch.</h2>
+    <p class="sub" data-i18n="ct-sub">Die Wohnheimleitung beantwortet deine Fragen zu freien Plätzen, Besichtigung und Einzug. Wir nehmen ausschließlich Studenten (m) auf.</p>
+    <div class="contact">
+      <div class="person">
+        <div class="head">
+                    <div><h3><span class="todo">[TODO Name]</span></h3><p data-i18n="role">Wohnheimleitung · Deutsch und Türkisch</p></div>
+        </div>
+        <div class="list">
+          <div class="row"><div class="main"><div class="t2" data-i18n="tel">Telefon</div><div class="t1"><span class="todo">[TODO Nummer]</span></div></div></div>
+          <div class="row"><div class="main"><div class="t2">WhatsApp</div><div class="t1"><span class="todo">[TODO Nummer]</span></div></div></div>
+          <div class="row"><div class="main"><div class="t2" data-i18n="addr">Adresse</div><div class="t1">Bachstraße 5–7, 44147 Dortmund</div></div></div>
+          <div class="row"><div class="main"><div class="t2" data-i18n="hours">Erreichbar</div><div class="t1"><span class="todo" data-i18n="hours-v">[TODO Zeiten]</span></div></div></div>
+        </div>
+        <div><a class="btn tinted" href="#kontakt" data-i18n="wa">Per WhatsApp schreiben</a></div>
+      </div>
+      <form id="form" novalidate>
+        <div>
+          <p class="list-h" data-i18n="req">Deine Anfrage</p>
+          <div class="list">
+            <div class="field"><label for="f-name" data-i18n="name">Name</label><input id="f-name" autocomplete="name"></div>
+            <div class="field"><label for="f-reach" data-i18n="mail">E-Mail</label><input id="f-reach" type="email" autocomplete="email"></div>
+            <div class="field"><label for="f-uni" data-i18n="uni">Hochschule</label><select id="f-uni"></select></div>
+            <div class="field"><label for="f-date" data-i18n="from">Einzug ab</label><input id="f-date" type="month"></div>
+          </div>
+        </div>
+        <div class="list">
+          <div class="area"><label for="f-msg" data-i18n="msg">Nachricht</label><textarea id="f-msg"></textarea></div>
+          <div class="toggle"><label for="f-ok" data-i18n="consent">Meine Angaben dürfen zur Bearbeitung der Anfrage gespeichert werden.</label><input class="switch" id="f-ok" type="checkbox" role="switch"></div>
+        </div>
+        <div><button class="btn" type="submit" data-i18n="send">Anfrage senden</button></div>
+        <p class="sent" id="sent" hidden data-i18n="sent">Anfrage gesendet. Im fertigen Webauftritt ginge sie jetzt an die Wohnheimleitung. In diesem Mockup wird nichts verschickt.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>VIB – Verein zur Integration und Bildung · Bachstraße 5–7 · 44147 Dortmund</span>
+    <span>Impressum <span class="todo">[TODO]</span> · <span data-i18n="privacy">Datenschutz</span> <span class="todo">[TODO]</span></span>
+    <span data-i18n="credits">Kartendaten © OpenStreetMap-Mitwirkende · Fahrplandaten VRR</span>
+    
+  </div>
+</footer>
+
+<script>
+const T={
+ note:{tr:"Taslak · Kesik çizgili çerçevedeki her şey henüz eksik ve yurttan gelecek",en:"Draft · Everything in a dashed frame is still missing and will come from the dorm"},
+ nav6:{tr:"Sorular",en:"Questions"}, herowalk:{tr:"U47’ye 430 m · Ana istasyona 1 km",en:"430 m to the U47 · 1 km to the main station"},
+ r6:{tr:"Oda kapasitesi",en:"Room occupancy"}, r6v:{tr:"[TODO 2 veya 3 kişilik?]",en:"[TODO 2 or 3 per room?]"},
+ "pray-h":{tr:"Yurtta namaz",en:"Prayer in the house"}, pray:{tr:"[TODO cemaatle namaz teyit edilecek]",en:"[TODO confirm communal prayer]"},
+ "mv-k":{tr:"Taşınma",en:"Moving in"}, "faq-k":{tr:"Sorular",en:"Questions"}, "faq-h":{tr:"Ailelerin ve öğrencilerin bize sordukları.",en:"What parents and students ask us."},
+ q1:{tr:"Burada kimler kalabilir?",en:"Who can live here?"}, a1:{tr:"Dortmund ve çevresinde bir yükseköğretim kurumunda okuyan genç erkekler. Yalnızca erkek öğrenci kabul ediyoruz.",en:"Young men studying at a university in or around Dortmund. We only accept male students."},
+ q2:{tr:"Yurdu önceden görebilir miyim?",en:"Can I see the house first?"}, a2:{tr:"Evet. Bize yaz, bir randevu ayarlayalım. Ailenle birlikte de gelebilirsin.",en:"Yes. Write to us and arrange a visit. Your parents are welcome to come along."},
+ q3:{tr:"Başvuru için son tarih var mı?",en:"Are there application deadlines?"}, a3:{tr:"[TODO sürekli mi, dönem başında mı?]",en:"[TODO rolling or at semester start?]"},
+ q4:{tr:"Derslere katılmak zorunlu mu?",en:"Are the classes compulsory?"}, a4:{tr:"[TODO katılım netleştirilecek]",en:"[TODO clarify attendance]"},
+ q5:{tr:"Ne kadar kalabilirim?",en:"How long can I stay?"}, a5:{tr:"[TODO sözleşme süresi, fesih süresi]",en:"[TODO contract length, notice period]"},
+ q6:{tr:"Adres kaydı için belge alabilir miyim?",en:"Can I register my address here?"}, a6:{tr:"[TODO Wohnungsgeberbestätigung netleştirilecek]",en:"[TODO clarify landlord confirmation]"},
+ privacy:{tr:"Gizlilik",en:"Privacy"},
+ nav1:{tr:"İmkânlar",en:"What we offer"}, nav2:{tr:"Eğitim ve İnanç",en:"Study and Faith"}, nav4:{tr:"Üniversiteye yol",en:"Route to uni"}, nav5:{tr:"İletişim",en:"Contact"},
+ cta:{tr:"Yer talep et",en:"Request a place"}, cta2:{tr:"Üniversiteye ne kadar sürer?",en:"How long to my university?"},
+ who:{tr:"Üniversitede okuyan genç erkekler için",en:"For young men at university"},
+ h1:{tr:"Bir oda, üç öğün yemek ve <span>seninle birlikte ders çalışan arkadaşlar.</span>",en:"A room, three meals and people <span>who study with you.</span>"},
+ herosub:{tr:"Dortmund Nordstadt’ta bir öğrenci yurdu. Diğerleriyle aynı sofrada yemek yer, akşamları odanda tek başına ders çalışmazsın; yurtta sorularına vakit ayıran bir ilahiyatçı var. Hepsi sabit bir aylık ücrete.",en:"A dorm in Dortmund’s Nordstadt. You eat at the same table as everyone else, you don’t study alone in your room at night, and a theologian in the house has time for your questions. All for one flat monthly fee."},
+ ph0:{tr:"Nordstadt’ta eski bir bina",en:"A period building in the Nordstadt"}, ex:{tr:"Örnek fotoğraf",en:"Sample photo"},
+ sv:{tr:"Gerçek binayı Google Street View’da gör ↗",en:"See the real building on Google Street View ↗"},
+ photos:{tr:"Örnek fotoğraflar, Wikimedia Commons",en:"Sample photos via Wikimedia Commons"},
+ "gal-sub":{tr:"Başka yurtların fotoğraflarını göstermiyoruz. Bachstraße’den fotoğraflar gelince bu çerçevelere girecek.",en:"We don’t show photos of other dorms. As soon as pictures from Bachstraße exist, they go into these frames."},
+ "offer-h":{tr:"Her şey dahil. Sen derslerine odaklan.",en:"Everything included. You focus on your studies."},
+ "offer-sub":{tr:"Ayda tek bir ücret ve günlük hayatın düzende: yemek, çalışma yeri ve dersler buna dahil.",en:"One fee a month and daily life is sorted: meals, a place to study and classes are part of it."},
+ "rc-h":{tr:"Aylık ücretine dahil olanlar",en:"What your monthly fee covers"},
+ r1:{tr:"Çalışma masalı odada yer",en:"A place in a room with a desk"}, r2:{tr:"Kahvaltı, öğle ve akşam yemeği",en:"Breakfast, lunch and dinner"}, r3:{tr:"Yurtta din dersleri",en:"Theology classes in the house"}, r4:{tr:"Yan giderler",en:"Utilities"},
+ incl:{tr:"dahil",en:"included"}, total:{tr:"Aylık sabit ücret",en:"Flat fee per month"},
+ "rc-note":{tr:"[TODO tutar ve depozito teyit edilecek]",en:"[TODO confirm amount and deposit]"},
+ "faith-h":{tr:"Üniversiteden dönünce gün bitmiyor.",en:"The day doesn’t end after lectures."},
+ "faith-sub":{tr:"Üniversite eğitiminin yanında dinini de daha yakından tanırsın. Yurtta bir İslam ilahiyatçısı sana destek olur.",en:"Alongside your degree, you get to know your faith better. An Islamic theologian in the house is there for you."},
+ "th-h":{tr:"Yurtta ilahiyatçı",en:"A theologian in the house"},
+ th:{tr:"Bir İslam ilahiyatçısı öğrencilere rehberlik eder, ders verir; inanç ve günlük hayatla ilgili sorularında muhatabın olur.",en:"An Islamic theologian mentors the residents, teaches classes and answers questions about faith and daily life."},
+ "plan-h":{tr:"Programlı dersler",en:"Classes on a timetable"},
+ plan:{tr:"Din dersleri, üniversite ders saatlerine uygun sabit bir programla yapılır. <span class=\"todo\">[TODO haftalık program, konular]</span>",en:"Theology classes follow a fixed timetable that fits around lectures. <span class=\"todo\">[TODO weekly timetable, topics]</span>"},
+ "day-h":{tr:"Bir günümüz",en:"A typical day"},
+ d1:{tr:"Yurtta kahvaltı",en:"Breakfast in the house"}, d2:{tr:"Üniversitede dersler",en:"Lectures at university"}, d3:{tr:"Öğle veya akşam yemeği",en:"Lunch or dinner"}, d4:{tr:"İlahiyatçı ile ders",en:"Class with the theologian"}, d5:{tr:"Masalarda ders çalışma saati",en:"Study time at the desks"},
+ time:{tr:"[TODO]",en:"[TODO]"},
+ "gal-h":{tr:"Burada henüz gerçek fotoğraflar eksik.",en:"Real photos are still missing here."},
+ ph2:{tr:"Bachstraße girişi",en:"Entrance, Bachstraße"}, ph3:{tr:"Çalışma masalı oda",en:"Room with desks"}, ph4:{tr:"Yemekhane",en:"Dining room"}, ph5:{tr:"Ders odası",en:"Classroom"}, ph6:{tr:"Birlikte ders çalışmak",en:"Studying together"}, nav3:{tr:"Bina",en:"The house"},
+ "loc-h":{tr:"Nerede okuyorsun?",en:"Where do you study?"},
+ "loc-sub":{tr:"Üniversiteni seç; hafta içi sabahları kapıdan en hızlı bağlantıyı gör.",en:"Pick your university to see the fastest connection from the front door on a weekday morning."},
+ uni:{tr:"Üniversite",en:"University"}, board:{tr:"Kalkış Bachstraße",en:"From Bachstraße"},
+ src:{tr:"Kaynak: VRR sefer bilgisi, hafta içi saat 7–8. Kapıdan kapıya; yürüyüş ve bekleme dahil, yuvarlanmıştır.",en:"Source: VRR journey planner, weekdays 7–8 am. Door to door including walking and waiting, rounded."},
+ tab1:{tr:"Üniversiteye yol",en:"Route to uni"}, tab2:{tr:"Duraklar",en:"Stops"}, near:{tr:"Yakındaki duraklar",en:"Stops nearby"},
+ "mv-h":{tr:"Anahtarına üç adım.",en:"Three steps to your key."},
+ s1h:{tr:"Bize yaz",en:"Write to us"}, s1:{tr:"Aşağıdaki formdan veya WhatsApp’tan. Nerede okuduğunu ve ne zamandan itibaren yer aradığını kısaca yaz.",en:"Use the form below or WhatsApp. Say where you study and when you need a place."},
+ s2h:{tr:"Gel, gör",en:"Come and see"}, s2:{tr:"Bir randevu ayarlarsınız. Odaları, yemekhaneyi ve ders odasını görür, yurt yönetimiyle tanışırsın. Ailen de gelebilir.",en:"You arrange a visit, see the rooms, the dining room and the classroom and meet the dorm management. Parents are welcome."},
+ s3h:{tr:"Taşın",en:"Move in"}, s3:{tr:"Yer boşsa sözleşmeyi ve taşınma gününü konuşursunuz.",en:"If a place is free, you agree on the contract and your moving day."},
+ "ct-h":{tr:"Sor yeter. Almanca ya da Türkçe.",en:"Just ask. In German or Turkish."},
+ "ct-sub":{tr:"Yurt yönetimi boş yerler, ziyaret ve taşınma ile ilgili sorularını yanıtlar. Yurdumuz yalnızca erkek öğrenci kabul eder.",en:"The dorm management answers your questions about free places, visits and moving in. We only accept male students."},
+ role:{tr:"Yurt yönetimi · Almanca ve Türkçe",en:"Dorm management · German and Turkish"},
+ tel:{tr:"Telefon",en:"Phone"}, addr:{tr:"Adres",en:"Address"}, hours:{tr:"Ulaşım saatleri",en:"Available"}, "hours-v":{tr:"[Saatler eklenecek]",en:"[Add hours]"},
+ wa:{tr:"WhatsApp’tan yaz",en:"Message on WhatsApp"},
+ req:{tr:"Talebin",en:"Your request"}, name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"}, from:{tr:"Taşınma tarihi",en:"Move in from"}, msg:{tr:"Mesaj",en:"Message"},
+ consent:{tr:"Bilgilerimin talebimin işlenmesi için saklanmasına izin veriyorum.",en:"My details may be stored to handle this request."},
+ send:{tr:"Talebi gönder",en:"Send request"},
+ sent:{tr:"Talep gönderildi. Gerçek sitede şimdi yurt yönetimine iletilirdi. Bu taslakta hiçbir şey gönderilmez.",en:"Request sent. On the real site it would now go to the dorm management. Nothing is sent from this mockup."},
+ legal:{tr:"Künye · Gizlilik",en:"Legal notice · Privacy"},
+ credits:{tr:"Harita verileri © OpenStreetMap katkıcıları · Sefer verileri VRR",en:"Map data © OpenStreetMap contributors · Timetable data VRR"},
+};
+const MSG={de:"Selam, ich fange im Sommersemester an der TU Dortmund an und suche ab März einen Platz. Kann ich vorher vorbeikommen und mir alles ansehen?",
+ tr:"Selamün aleyküm, yaz döneminde TU Dortmund’da okumaya başlıyorum ve Mart’tan itibaren yer arıyorum. Önceden gelip yurdu görebilir miyim?",
+ en:"Hi, I’m starting at TU Dortmund in the summer semester and need a place from March. Can I come by and have a look first?"};
+const L={
+ de:{min:"Min.",walk:"Fuß",onfoot:"zu Fuß",km:"ca. 1 km",to:x=>`Bis „${x}“`,dest:(n,s)=>`${n} · ${s}`,hbf:"Zum Hauptbahnhof",stopTo:x=>`Zur Haltestelle ${x}`,fh:"Zur FH, Sonnenstraße 96",
+     every:"6 Min., alle 15 Min.",change:"dort umsteigen",approx5:"ca. 5 Min.",alt462:"alternativ Bus 462",re:"ca. 10 Min., z. B. RE11",alt:"alternativ U49, oder U41 ab Münsterstraße",regional:"Fern- und Regionalverkehr",other:"Andere Hochschule",home:"Bachstraße"},
+ tr:{min:"dk.",walk:"Yürü",onfoot:"yürüme",km:"yakl. 1 km",to:x=>`„${x}“ durağına kadar`,dest:(n,s)=>`${n} · ${s}`,hbf:"Ana istasyona (Hbf) yürü",stopTo:x=>`${x} durağına yürü`,fh:"FH’ye yürü, Sonnenstraße 96",
+     every:"6 dk., 15 dakikada bir",change:"burada aktarma yap",approx5:"yakl. 5 dk.",alt462:"alternatif: 462 otobüsü",re:"yakl. 10 dk., örn. RE11",alt:"alternatif: U49 ya da Münsterstraße’den U41",regional:"Şehirlerarası ve bölgesel trenler",other:"Başka bir üniversite",home:"Bachstraße"},
+ en:{min:"min",walk:"Walk",onfoot:"on foot",km:"approx. 1 km",to:x=>`To “${x}”`,dest:(n,s)=>`${n} · ${s}`,hbf:"Walk to the main station",stopTo:x=>`Walk to the ${x} stop`,fh:"Walk to the FH, Sonnenstraße 96",
+     every:"6 min, every 15 min",change:"change here",approx5:"approx. 5 min",alt462:"or bus 462",re:"approx. 10 min, e.g. RE11",alt:"or U49, or U41 from Münsterstraße",regional:"Long-distance and regional trains",other:"Other university",home:"Bachstraße"},
+};
+const META={ov:{z:14,x0:8528.418133333333,y0:5446.372074623626,w:955,h:880},near:{z:16,x0:34123.776,y0:21785.341981146346,w:839,h:1124}};
+function pos(m,lat,lon){const n=2**m.z,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n;
+  return{px:(x-m.x0)*256,py:(y-m.y0)*256,l:((x-m.x0)*256/m.w*100)+"%",t:((y-m.y0)*256/m.h*100)+"%"}}
+const HOME=[51.52523,7.45591];
+const UNIS=[
+ {id:"tu",n:"TU Dortmund",s:"Campus Nord",min:25,seg:[["w",12],["t",13]],at:[51.492891,7.416033],
+  steps:[["walk",null,l=>l.hbf,l=>l.km],["s","S1",l=>l.to("Dortmund Universität S"),l=>l.every]]},
+ {id:"fhs",n:"FH Dortmund",s:"Sonnenstraße",min:30,seg:[["w",6],["t",8],["t",9],["w",7]],at:[51.506285,7.458254],
+  steps:[["walk",null,l=>l.stopTo("Schützenstraße"),()=>"430 m"],["u","U47",l=>l.to("Stadtgarten"),l=>l.change],["u","U46",l=>l.to("Saarlandstraße"),()=>""],["walk",null,l=>l.fh,l=>l.approx5]]},
+ {id:"fhn",n:"FH Dortmund",s:"Emil-Figge-Straße",min:35,seg:[["w",12],["t",11],["t",12]],at:[51.495156,7.420228],
+  steps:[["walk",null,l=>l.hbf,l=>l.km],["s","S1",l=>l.to("Dortmund Universität S"),l=>"6 "+l.min],["b","445",l=>l.to("Emil-Figge-Straße"),l=>l.alt462]]},
+ {id:"ism",n:"ISM Dortmund",s:"Otto-Hahn-Straße",min:35,seg:[["w",12],["t",11],["t",12]],at:[51.489474,7.401606],
+  steps:[["walk",null,l=>l.hbf,l=>l.km],["s","S1",l=>l.to("Dortmund Universität S"),l=>"6 "+l.min],["b","445",l=>l.to("Otto-Hahn-Straße"),()=>""]]},
+ {id:"rub",n:"Ruhr-Uni Bochum",s:"Campus Querenburg",min:47,seg:[["w",12],["t",18],["t",17]],at:null,
+  steps:[["walk",null,l=>l.hbf,l=>l.km],["re","RE",l=>l.to("Bochum Hbf"),l=>l.re],["u","U35",l=>l.to("Bochum Ruhr-Universität"),l=>"9 "+l.min]]},
+ {id:"hbf",n:"Dortmund Hbf",s:null,min:13,seg:[["w",6],["t",7]],at:[51.517198,7.459475],
+  steps:[["walk",null,l=>l.stopTo("Schützenstraße"),()=>"430 m"],["u","U47",l=>l.to("Hauptbahnhof"),l=>l.alt]]},
+];
+const STOPS=[
+ {n:"Uhlandstraße",m:280,at:[51.524257,7.457894],l:[["b","412"],["b","416"]]},
+ {n:"Schützenstraße",m:430,at:[51.523861,7.452693],l:[["u","U47"],["u","U49"],["b","412"]]},
+ {n:"Münsterstraße",m:510,at:[51.526309,7.460167],l:[["u","U41"]]},
+ {n:"Leopoldstraße",m:750,at:[51.522301,7.460742],l:[["u","U41"],["u","U47"],["u","U49"],["b","400"]]},
+ {n:"Dortmund Hbf",m:1000,at:[51.517198,7.459475],l:[["s","S"],["re","RE"],["re","IC/ICE"]]},
+];
+const $=s=>document.querySelector(s);
+const chip=(k,l)=>`<span class="chip ${k}">${l}</span>`;
+let lang="de", current="tu";
+const sOf=u=>u.s||L[lang].regional;
+function addPin(box,m,at,cls,label){const p=pos(m,...at),el=document.createElement("div");el.className="pin "+cls+(p.px/m.w>0.55?" flip":"");el.style.left=p.l;el.style.top=p.t;el.innerHTML=`<i></i><b>${label}</b>`;box.appendChild(el);return el}
+const ov=$("#map-ov"),near=$("#map-near");
+UNIS.forEach(u=>{if(u.at&&u.id!=="hbf")u.pin=addPin(ov,META.ov,u.at,"uni-pin",u.n+" · "+u.s)});
+addPin(ov,META.ov,HOME,"home","Bachstraße");
+STOPS.forEach(s=>addPin(near,META.near,s.at,"stop"+(s.l.every(x=>x[0]==="b")?" busonly":""),s.n));
+addPin(near,META.near,HOME,"home","Bachstraße 5–7");
+document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.de=el.innerHTML});
+
+function renderLists(){
+  const l=L[lang];
+  $("#stops").innerHTML=STOPS.map(s=>`<div class="row"><div class="main"><div class="t1">${s.n}</div><div class="t2">${s.m>=1000?l.km:s.m+" m"} ${l.onfoot}</div></div><span class="lines">${s.l.map(x=>chip(...x)).join("")}</span></div>`).join("");
+  $("#unis").innerHTML=UNIS.map(u=>`<button class="row" role="radio" data-id="${u.id}" aria-checked="false"><svg class="check"><use href="#i-check"/></svg><span class="main"><span class="t1">${u.n}</span><br><span class="t2">${sOf(u)}</span><span class="band" aria-hidden="true">${u.seg.map(([k,m])=>`<i class="${k}" style="width:${m/50*100}%"></i>`).join("")}</span></span><span class="val">${u.min} ${l.min}</span></button>`).join("");
+  const sel=$("#f-uni").selectedIndex;
+  $("#f-uni").innerHTML=UNIS.filter(u=>u.id!=="hbf").map(u=>`<option>${u.n} (${u.s})</option>`).join("")+`<option>${l.other}</option>`;
+  $("#f-uni").selectedIndex=sel<0?0:sel;
+  select(current);
+}
+function select(id){
+  current=id; const u=UNIS.find(x=>x.id===id), l=L[lang];
+  document.querySelectorAll("#unis .row").forEach(b=>b.setAttribute("aria-checked",b.dataset.id===id));
+  UNIS.forEach(x=>x.pin&&x.pin.classList.toggle("on",x===u));
+  $("#route-name").textContent=l.dest(u.n,sOf(u));
+  $("#route-min").textContent=`${u.min} ${l.min}`;
+  $("#route-steps").innerHTML=u.steps.map(([k,c,t,s])=>{const sub=s(l);return `<div class="st">${chip(k,c||l.walk)}<div><div class="t1">${t(l)}</div>${sub?`<div class="t2">${sub}</div>`:""}</div></div>`}).join("");
+  const line=$("#route-line");
+  if(u.at){const a=pos(META.ov,...HOME),b=pos(META.ov,...u.at);line.setAttribute("x1",a.px);line.setAttribute("y1",a.py);line.setAttribute("x2",b.px);line.setAttribute("y2",b.py);line.style.display=""}
+  else line.style.display="none";
+}
+function setLang(x){
+  const msg=$("#f-msg"), untouched=!msg.value||msg.value===MSG[lang];
+  lang=x; document.documentElement.lang=x;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const t=T[el.dataset.i18n];el.innerHTML=x==="de"||!t?el.dataset.de:t[x]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===x));
+  renderLists();
+  try{localStorage.setItem("lang",x)}catch(e){}
+}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.lang)});
+$("#unis").addEventListener("click",e=>{const b=e.target.closest(".row");if(b){select(b.dataset.id);showTab("ov")}});
+function showTab(t){[["ov",ov],["near",near]].forEach(([k,el])=>{el.hidden=k!==t;$("#tab-"+k).setAttribute("aria-selected",k===t)})}
+$("#tab-ov").onclick=()=>showTab("ov");$("#tab-near").onclick=()=>showTab("near");
+$("#form").addEventListener("submit",e=>{e.preventDefault();$("#sent").hidden=false});
+let start="de";
+const h=location.hash.slice(1);
+if(["de","tr","en"].includes(h)) start=h;
+else{try{const s=localStorage.getItem("lang");if(["de","tr","en"].includes(s))start=s}catch(e){}}
+setLang(start);
+</script>
