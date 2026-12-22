@@ -9,9 +9,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/vib.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600&family=Doto:wght@700;900&display=swap">
 </head><body>
 <style>
+/* Schriften liegen lokal: kein Abruf bei Google (Lizenzen: fonts/*-OFL.txt) */
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Doto";font-weight:700 900;font-display:swap;src:url(fonts/doto-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Doto";font-weight:700 900;font-display:swap;src:url(fonts/doto-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Layout: Apple foundations (system type, inset lists, contrast) + three things from the house's own world:
    a Dortmund street sign, a departure board, and an 8-point star pattern in the one dark band.
    Contrast (light): ink #18181b on #fff 17:1 · secondary #6b6b70 on #fff 5.3:1 · copper #9c4310 on #fff 6.4:1 · amber #ffb020 on #111 10:1 */
@@ -67,8 +73,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lang{display:flex;background:rgba(118,118,128,.14);border-radius:9px;padding:2px}
 .lang button{border:0;background:none;font:600 12px/1 var(--font);color:var(--label);min-width:36px;min-height:30px;border-radius:7px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-@media (max-width:860px){.bar nav{display:none}.lang{margin-left:auto}}
-@media (max-width:400px){.bar .cta-top{display:none}}
+@media (max-width:640px){.bar .cta-top{display:none}}
 @media (max-width:520px){.brand small{display:none}.brand{font-size:15px}.brand .logo{height:26px}}
 .note{font-size:13px;color:var(--label2);text-align:center;padding:8px 16px;background:var(--bg2)}
 
@@ -136,8 +141,8 @@ figure.photo figcaption small{font-weight:400;opacity:.85;margin-left:4px;font-s
 .faith p{color:var(--night-fg);opacity:.86}
 .faith .todo{color:var(--label2)}
 .faith .blk+.blk{margin-top:28px}
-.day{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,32,46,.16)}
-.day li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(20,32,46,.16)}
+.day{list-style:none;margin:0;padding:0;border-top:1px solid var(--sep)}
+.day li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--sep)}
 .day small{font-variant-numeric:tabular-nums;color:var(--tint);font-family:var(--din);font-size:18px;min-width:34px}
 .day li.hl{color:var(--tint);font-weight:600}
 .day li em{display:block;font-style:normal;font-size:15px;color:var(--label2);font-weight:400}
@@ -177,7 +182,7 @@ button.row:hover{background:rgba(118,118,128,.1)}
 
 /* departure board */
 .board{background:var(--board);color:var(--amber);border-radius:var(--r-m);padding:18px 18px 8px;box-shadow:inset 0 0 0 3px #1d3557}
-.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--dot);font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
+.board .bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--dot);font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase;
   padding-bottom:10px;border-bottom:1px dashed rgba(156,195,255,.35)}
 .board .bh b{font-size:30px;white-space:nowrap}
 .board .dest{font-family:var(--dot);font-weight:700;font-size:15px;letter-spacing:.05em;color:#9cc3ff;padding:10px 0 4px;text-transform:uppercase}
@@ -220,13 +225,6 @@ button.row:hover{background:rgba(118,118,128,.1)}
 .faith ul.topics li{background:#fff;color:var(--tint);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
 :root[data-theme="dark"] .faith ul.topics li{background:rgba(255,255,255,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .faith ul.topics li{background:rgba(255,255,255,.08)}}
-/* alumni */
-.quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-top:40px;align-items:start}
-@media (max-width:820px){.quotes{grid-template-columns:1fr}}
-.quotes blockquote{margin:0;font-size:clamp(21px,2.3vw,27px);line-height:1.4;letter-spacing:-.015em;font-weight:500}
-.quotes blockquote::before{content:"“";color:var(--tint);font-family:Georgia,serif;font-size:72px;line-height:1;display:block;height:40px;margin-bottom:6px}
-.quotes cite{display:block;margin-top:16px;font-style:normal;font-size:15px;color:var(--label2)}
-.quotes .more{border-left:2px solid var(--sep);padding-left:20px;color:var(--label2)}
 
 /* faq */
 .faq{margin-top:36px;max-width:820px;border-top:1px solid var(--sep)}
@@ -244,6 +242,9 @@ button.row:hover{background:rgba(118,118,128,.1)}
 .how h3::after{content:" →";color:var(--tint)}
 .how div:last-child h3::after{content:""}
 .how p{color:var(--label2)}
+.how .go{display:inline-block;margin-top:8px;padding-block:10px;font-weight:600;color:var(--tint);text-decoration:none}
+.how .go:hover{text-decoration:underline}
+#form{scroll-margin-top:84px}
 @media (max-width:820px){.how{grid-template-columns:1fr;gap:24px}}
 
 /* contact */
@@ -265,6 +266,34 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 .area{padding:14px 16px}
 .area label{display:block;font-weight:500;margin-bottom:6px}
 .area textarea{width:100%;border:0;background:none;font:inherit;color:var(--label);resize:vertical;min-height:96px;outline:none}
+/* Anfrage in Schritten: eine Frage nach der anderen */
+#form{min-height:430px}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:44px;font-size:15px;color:var(--label2);font-variant-numeric:tabular-nums}
+.prog .back{border:0;background:none;color:var(--tint);font:600 15px/1 var(--font);min-height:44px;padding:0 6px 0 0;cursor:pointer}
+.prog #f-count{margin-left:auto}
+.prog .track{flex-basis:100%;height:4px;border-radius:4px;background:var(--sep);overflow:hidden}
+.prog .track i{display:block;height:100%;border-radius:4px;background:var(--tint);transform-origin:left;transform:scaleX(.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.step{display:flex;flex-direction:column;gap:18px;min-width:0}
+.step[hidden]{display:none}
+.step h3{font-size:26px;outline:none}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.two .opt:last-child{grid-column:1/-1}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:12px 16px;border:1.5px solid var(--sep);border-radius:var(--r-m);background:var(--fill);color:var(--label);font:500 17px/1.25 var(--font);text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--tint)}
+.opt .check{width:20px;height:20px;flex:none;color:var(--tint);visibility:hidden}
+.opt[aria-pressed="true"]{border-color:var(--tint);background:var(--tint-fill)}
+.opt[aria-pressed="true"] .check{visibility:visible}
+.opt.hop{animation:hop .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes hop{50%{transform:translateY(-5px)}}
+@media (max-width:480px){.opts.two .opt{padding:12px;font-size:16px}.opts.two .check{display:none}}
+.picked{display:flex;flex-wrap:wrap;gap:8px}
+.picked button{border:0;border-radius:999px;background:var(--tint-fill);color:var(--tint);font:600 14px/1.2 var(--font);min-height:36px;padding:8px 14px;cursor:pointer}
+.field label[for="f-reach"],.field label[for="f-name"]{width:170px}
+@media (max-width:480px){.field label[for="f-reach"],.field label[for="f-name"]{width:auto}}
+.area{position:relative;border-top:1px solid var(--sep)}
+.area textarea[aria-invalid="true"]{box-shadow:0 0 0 2px #c0392b;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.opt.hop{animation:none}.prog .track i{transition:none}}
 .toggle{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:52px;border-top:1px solid var(--sep)}
 .toggle label{flex:1;font-size:15px;color:var(--label2)}
 .switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
@@ -276,7 +305,17 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 /* Mikro-Interaktionen (Issue #3): Arrow relay, Plus to cross, To Sent + Checkmark draw */
 .btn{white-space:nowrap}
 .bar nav a{white-space:nowrap}
-@media (max-width:1120px){.bar nav{display:none}.lang{margin-left:auto}}
+.menu{display:none;flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--label);cursor:pointer;place-items:center}
+.menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu .x,.menu[aria-expanded="true"] .b{display:none}
+.menu[aria-expanded="true"] .x{display:inline}
+@media (max-width:1120px){.menu{display:grid}.lang{margin-left:auto}
+  .bar nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:4px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));
+    background:var(--bg);border-bottom:1px solid var(--sep);font-size:17px;max-height:calc(100vh - 60px);overflow-y:auto}
+  .bar nav.open{display:flex}.bar nav a{opacity:1}.bar nav a+a{border-top:1px solid var(--sep)}}
+@media (max-width:520px){.bar .wrap{gap:12px}}
+@media (max-width:400px){.brand>span{width:min-content}.lang button{min-width:32px}}
+@media (max-width:350px){.bar .wrap{gap:4px}.brand .logo{height:22px}}
 .btn .arr{position:relative;display:inline-block;width:1em;height:1em;overflow:hidden;flex:none}
 .btn .arr::before,.btn .arr::after{content:"→";position:absolute;inset:0;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .btn .arr::after{transform:translateX(-130%)}
@@ -319,13 +358,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top"><img class="logo" src="img/vib.svg" alt=""><span>Merkez Efendi<small data-i18n="brand-sub">Studentenwohnheim Dortmund</small></span></a>
-    <nav aria-label="Navigation">
+    <nav id="nav" aria-label="Navigation">
       <a href="#einblicke" data-i18n="nav3">Einblicke</a><a href="#angebot" data-i18n="nav1">Angebot</a><a href="#studium" data-i18n="nav2">Unterricht &amp; Mentoring</a><a href="#lage" data-i18n="nav4">Lage</a><a href="#faq">FAQ</a><a href="#kontakt" data-i18n="nav5">Kontakt</a>
     </nav>
     <div class="lang" role="group" aria-label="Sprache / Dil / Language">
       <button data-lang="de" lang="de" aria-pressed="true">DE</button><button data-lang="tr" lang="tr" aria-pressed="false">TR</button><button data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
     <a class="btn cta-top" href="#kontakt" data-i18n="cta">Platz anfragen</a>
+    <button class="menu" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </header>
 
@@ -338,14 +378,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="actions"><a class="btn" href="#kontakt"><span data-i18n="cta">Platz anfragen</span><span class="arr" aria-hidden="true"></span></a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
     </div>
     <div class="hero-photo">
-      <figure class="photo"><img src="img/haus.jpg" alt="Das Wohnheim in der Bachstraße" style="object-position:40% 50%"><figcaption><span data-i18n="ph0">Unser Haus in der Bachstraße</span><small>Bild © Google</small></figcaption></figure>
+      <figure class="photo"><img src="img/haus.jpg" alt="Das Wohnheim in der Bachstraße" style="object-position:0 50%"><figcaption><span data-i18n="ph0">Unser Haus in der Bachstraße</span></figcaption></figure>
       <div class="street" aria-label="Bachstraße 5–7, 44147 Dortmund"><span>Bachstraße 5–7</span><small>44147 DORTMUND</small></div>
       <a class="sv" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.52523,7.45591" target="_blank" rel="noopener" data-i18n="sv">Das echte Haus in Google Street View ansehen ↗</a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="einblicke">
+<section class="sec alt" id="einblicke">
   <div class="wrap">
     <h2 data-i18n="gal-h">So wohnst du bei uns.</h2>
     <p class="sub" data-i18n="gal-sub">Mesjid und Lernraum sind echte Fotos aus dem Haus. Für Schlafzimmer und Speisesaal zeigen wir Beispielbilder, bis eigene Fotos da sind.</p>
@@ -358,17 +398,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
   </div>
 </section>
-<section class="sec alt" id="stimmen">
-  <div class="wrap">
-    <h2 data-i18n="al-h">Das sagen Ehemalige.</h2>
-    <div class="quotes">
-      <figure style="margin:0"><blockquote data-i18n="al1">Die Zeit im Merkez-Efendi-Wohnheim hat mich in meiner persönlichen Entwicklung sehr begleitet. Als ich neu zum Studium nach Dortmund kam, hat mir das Wohnheim sehr erleichtert, Anschluss zu finden.</blockquote>
-        <cite class="todo" data-i18n="al1c">[Name, Studiengang, Hochschule]</cite></figure>
-      <p class="more todo" data-i18n="al-more">[Weitere Stimmen von Ehemaligen folgen, mit Namen und Zustimmung]</p>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="angebot">
   <div class="wrap offer">
     <div>
@@ -470,8 +499,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <h2 data-i18n="mv-h">In drei Schritten zu deinem Platz.</h2>
     <div class="how">
-      <div><h3 data-i18n="s1h">Anfrage senden</h3><p data-i18n="s1">Schreib der Wohnheimleitung über das Formular oder per WhatsApp, ab wann du einen Platz suchst.</p></div>
-      <div><h3 data-i18n="s2h">Besichtigen</h3><p data-i18n="s2">Ihr macht einen Termin aus. Du schaust dir Zimmer und Haus an und stellst deine Fragen.</p></div>
+      <div><h3 data-i18n="s1h">Anfrage senden</h3><p data-i18n="s1">Schreib der Wohnheimleitung über das Formular oder per WhatsApp, ab wann du einen Platz suchst.</p><a class="go" href="#form" data-i18n="s1go">Zum Formular</a></div>
+      <div><h3 data-i18n="s2h">Besichtigen</h3><p data-i18n="s2">Ihr macht einen Termin aus. Du schaust dir Zimmer und Haus an und stellst deine Fragen.</p><a class="go" href="#form" data-topic="visit" data-i18n="s2go">Termin anfragen</a></div>
       <div><h3 data-i18n="s3h">Einziehen</h3><p data-i18n="s3">Ist ein Platz frei, besprecht ihr Vertrag und Einzugstag.</p></div>
     </div>
   </div>
@@ -481,14 +510,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <h2 data-i18n="faq-h">Häufige Fragen.</h2>
     <div class="faq">
-      <details><summary data-i18n="q1">Wer kann bei euch wohnen?</summary><p data-i18n="q1a">Männliche muslimische Studierende, die in Dortmund oder Umgebung studieren.</p></details>
-      <details><summary data-i18n="q2">Was kostet ein Platz?</summary><p data-i18n="q2a">Die Wohnkostenpauschale liegt bei ca. 300 € im Monat. Drin sind Schlafplatz, Lernraum, drei Mahlzeiten, Unterricht und Nebenkosten. <span class="todo">[Kaution ergänzen]</span></p></details>
-      <details><summary data-i18n="q3">Wie lange kann ich bleiben?</summary><p data-i18n="q3a"><span class="todo">[Mindestdauer und Kündigungsfrist ergänzen]</span></p></details>
-      <details><summary data-i18n="q4">Was wird von mir erwartet?</summary><p data-i18n="q4a">Ein respektvolles Miteinander und dass du den Tagesablauf des Hauses mitträgst. Dazu gehören das gemeinsame Fajr-Gebet und das Abendprogramm. <span class="todo">[Hausordnung bestätigen]</span></p></details>
-      <details><summary data-i18n="q5">Muss ich Möbel mitbringen?</summary><p data-i18n="q5a">Nein. Bett, Arbeitstisch und Stauraum sind vorhanden. <span class="todo">[Bettwäsche und Handtücher: mitbringen oder gestellt?]</span></p></details>
-      <details><summary data-i18n="q6">Kann ich mir das Haus vorher ansehen?</summary><p data-i18n="q6a">Ja, gern. Schreib uns, dann macht ihr einen Termin aus.</p></details>
-      <details><summary data-i18n="q7">Welche Unterlagen brauche ich?</summary><p data-i18n="q7a"><span class="todo">[z. B. Immatrikulationsbescheinigung und Ausweis, bitte bestätigen]</span></p></details>
-      <details><summary data-i18n="q8">Darf ich Besuch bekommen?</summary><p data-i18n="q8a"><span class="todo">[Regelung ergänzen]</span></p></details>
+      <details name="faq"><summary data-i18n="q1">Wer kann bei euch wohnen?</summary><p data-i18n="q1a">Männliche muslimische Studierende, die in Dortmund oder Umgebung studieren.</p></details>
+      <details name="faq"><summary data-i18n="q2">Was kostet ein Platz?</summary><p data-i18n="q2a">Die Wohnkostenpauschale liegt bei ca. 300 € im Monat. Drin sind Schlafplatz, Lernraum, drei Mahlzeiten, Unterricht und Nebenkosten. <span class="todo">[Kaution ergänzen]</span></p></details>
+      <details name="faq"><summary data-i18n="q3">Wie lange kann ich bleiben?</summary><p data-i18n="q3a"><span class="todo">[Mindestdauer und Kündigungsfrist ergänzen]</span></p></details>
+      <details name="faq"><summary data-i18n="q4">Was wird von mir erwartet?</summary><p data-i18n="q4a">Ein respektvolles Miteinander und dass du den Tagesablauf des Hauses mitträgst. Dazu gehören das gemeinsame Fajr-Gebet und das Abendprogramm. <span class="todo">[Hausordnung bestätigen]</span></p></details>
+      <details name="faq"><summary data-i18n="q5">Muss ich Möbel mitbringen?</summary><p data-i18n="q5a">Nein. Bett, Arbeitstisch und Stauraum sind vorhanden. <span class="todo">[Bettwäsche und Handtücher: mitbringen oder gestellt?]</span></p></details>
+      <details name="faq"><summary data-i18n="q6">Kann ich mir das Haus vorher ansehen?</summary><p data-i18n="q6a">Ja, gern. Schreib uns, dann macht ihr einen Termin aus.</p></details>
+      <details name="faq"><summary data-i18n="q7">Welche Unterlagen brauche ich?</summary><p data-i18n="q7a"><span class="todo">[z. B. Immatrikulationsbescheinigung und Ausweis, bitte bestätigen]</span></p></details>
+      <details name="faq"><summary data-i18n="q8">Darf ich Besuch bekommen?</summary><p data-i18n="q8a"><span class="todo">[Regelung ergänzen]</span></p></details>
     </div>
   </div>
 </section>
@@ -510,24 +539,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <div class="row"><div class="main"><div class="t2" data-i18n="addr">Adresse</div><div class="t1">Bachstraße 5–7, 44147 Dortmund</div></div></div>
           <div class="row"><div class="main"><div class="t2" data-i18n="hours">Erreichbar</div><div class="t1 todo" data-i18n="hours-v">[Zeiten ergänzen]</div></div></div>
         </div>
-        <div><a class="btn tinted" href="#kontakt" data-i18n="wa">Per WhatsApp schreiben</a></div>
+        <div hidden><!-- einblenden, sobald die Nummer da ist: href="https://wa.me/49…" --><a class="btn tinted" href="#kontakt" data-i18n="wa">Per WhatsApp schreiben</a></div>
       </div>
       <form id="form" novalidate>
-        <div>
-          <p class="list-h" data-i18n="req">Deine Anfrage</p>
-          <div class="list">
-            <div class="field"><label for="f-name" data-i18n="name">Name</label><input id="f-name" required autocomplete="name" placeholder="Vor- und Nachname"></div>
-            <div class="field"><label for="f-reach" data-i18n="mail">E-Mail</label><input id="f-reach" type="email" required autocomplete="email" placeholder="name@beispiel.de"></div>
-            <div class="field"><label for="f-uni" data-i18n="uni">Hochschule</label><select id="f-uni"></select></div>
-            <div class="field"><label for="f-date" data-i18n="from">Einzug ab</label><input id="f-date" type="month" value="2027-03"></div>
-          </div>
-        </div>
+        <div class="prog"><button type="button" class="back" id="f-back" hidden><span aria-hidden="true">←</span> <span data-i18n="back">Zurück</span></button><span id="f-count" aria-live="polite"></span><div class="track" aria-hidden="true"><i></i></div></div>
+        <div class="step" role="group" aria-labelledby="st0"><h3 id="st0" tabindex="-1" data-i18n="st0">Worum geht es?</h3><div class="opts" data-key="topic"><button type="button" class="opt" data-v="place" aria-pressed="false"><span data-i18n="o-place">Ich suche einen Platz</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="visit" aria-pressed="false"><span data-i18n="o-visit">Ich möchte das Haus besichtigen</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="ask" aria-pressed="false"><span data-i18n="o-ask">Ich habe eine Frage</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button></div></div>
+        <div class="step" role="group" aria-labelledby="st1" hidden><h3 id="st1" tabindex="-1" data-i18n="st1">Wo studierst du?</h3><div class="opts two" data-key="uni"><button type="button" class="opt" data-v="tu" aria-pressed="false"><span>TU Dortmund</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="fh" aria-pressed="false"><span>FH Dortmund</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="rub" aria-pressed="false"><span>Ruhr-Uni Bochum</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="hsbo" aria-pressed="false"><span>Hochschule Bochum</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="hshl" aria-pressed="false"><span>HS Hamm-Lippstadt</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="other" aria-pressed="false"><span data-i18n="o-other">Andere Hochschule</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="open" aria-pressed="false"><span data-i18n="o-uopen">Steht noch nicht fest</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button></div></div>
+        <div class="step" role="group" aria-labelledby="st2" hidden><h3 id="st2" tabindex="-1" data-i18n="st2">Ab wann brauchst du den Platz?</h3><div class="opts" data-key="when"><button type="button" class="opt" data-v="now" aria-pressed="false"><span data-i18n="o-now">So bald wie möglich</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="ss" aria-pressed="false"><span data-i18n="o-ss">Zum Sommersemester</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="ws" aria-pressed="false"><span data-i18n="o-ws">Zum Wintersemester</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button><button type="button" class="opt" data-v="open" aria-pressed="false"><span data-i18n="o-wopen">Weiß ich noch nicht</span><svg class="check" aria-hidden="true"><use href="#i-check"/></svg></button></div></div>
+        <div class="step" role="group" aria-labelledby="st3" hidden><h3 id="st3" tabindex="-1" data-i18n="st3">Wie erreichen wir dich?</h3>
+        <div class="picked" id="f-picked"></div>
         <div class="list">
-          <div class="area"><label for="f-msg" data-i18n="msg">Nachricht (optional)</label><textarea id="f-msg"></textarea></div>
-          
+          <div class="field"><label for="f-name" data-i18n="name">Name</label><input id="f-name" required autocomplete="name" placeholder="Vor- und Nachname"></div>
+          <div class="field"><label for="f-reach" data-i18n="reach">E-Mail oder Telefon</label><input id="f-reach" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@beispiel.de"></div>
+          <div class="area"><label for="f-msg" id="l-msg">Nachricht (optional)</label><textarea id="f-msg"></textarea></div>
         </div>
         <div><label class="consent"><input type="checkbox" id="f-ok" required><span data-i18n="consent2">Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Mehr dazu in der <a href="https://vib-dortmund.de/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
-<p class="promise" data-i18n="promise">Die Wohnheimleitung meldet sich in der Regel innerhalb von 2 Tagen bei dir.</p><button class="btn send" type="submit"><span class="lbl" data-i18n="send">Per E-Mail senden</span><span class="arr" aria-hidden="true"></span><span class="done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sentbtn">Mail geöffnet</span></span></button><p class="err" id="err" role="alert" hidden data-i18n="err">Bitte gib deinen Namen und eine gültige E-Mail-Adresse an und setz das Häkchen.</p></div>
+<p class="promise" data-i18n="promise">Die Wohnheimleitung meldet sich in der Regel innerhalb von 2 Tagen bei dir.</p><button class="btn send" type="submit"><span class="lbl" data-i18n="send">Per E-Mail senden</span><span class="arr" aria-hidden="true"></span><span class="done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sentbtn">Mail geöffnet</span></span></button><p class="err" id="err" role="alert" hidden data-i18n="err">Bitte gib deinen Namen und eine gültige E-Mail-Adresse oder Telefonnummer an und setz das Häkchen.</p></div>
+        </div>
         <p class="sent" id="sent" hidden data-i18n="sent">Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage an dortmund01@gmail.com. Du musst sie dort nur noch absenden.</p>
       </form>
     </div>
@@ -583,7 +611,6 @@ const T={
  plan:{tr:"Yurdumuzda farklı üniversite ve bölümlerden öğrenciler kalır. Bilgisayar mühendisliğinde beşinci dönemde olan, yeni başlayana yardım eder. Ayrıca akademi ve iş dünyasından misafirler düzenli olarak seminer ve sohbetler için gelir; örneğin kişisel gelişim ya da finans üzerine.",en:"Students from different universities and subjects live here. Someone in their fifth semester of computer science helps the one who is just starting. Guests from academia and work come regularly for seminars and talks, for example on personal development or finances."},
  "day-h":{tr:"Bir günümüz",en:"A typical day"},
  d1:{tr:"Cemaatle sabah namazı",en:"Fajr prayer together"}, d2:{tr:"Yurtta kahvaltı",en:"Breakfast in the house"}, d3:{tr:"Üniversite veya bireysel çalışma",en:"University or individual study time"}, d4:{tr:"Akşam programı, yakl. 1,5 saat<em>İlgi ve seviyeye göre dersler</em>",en:"Evening programme, approx. 1.5 hours<em>Classes by interest and level</em>"},
- "al-h":{tr:"Mezunlarımız anlatıyor.",en:"What former residents say."}, al1:{tr:"Merkez Efendi yurdunda geçirdiğim zaman kişisel gelişimime çok katkı sağladı. Okumak için Dortmund’a yeni geldiğimde, yurt sayesinde kolayca çevre edindim.",en:"My time at the Merkez Efendi dorm supported my personal development a lot. When I came to Dortmund to study, the dorm made it much easier to find my feet."}, al1c:{tr:"[İsim, bölüm, üniversite]",en:"[Name, subject, university]"}, "al-more":{tr:"[Diğer mezunların görüşleri, isim ve izinleriyle eklenecek]",en:"[More voices from former residents to follow, with names and consent]"},
  "gal-h":{tr:"Bizde böyle yaşarsın.",en:"This is how you’ll live."},
  ph2:{tr:"Çalışma odası",en:"Study room"}, ph3:{tr:"Yatak odası",en:"Bedroom"}, ph4:{tr:"Yemekhane",en:"Dining room"},
  "loc-h":{tr:"Nerede okuyorsun?",en:"Where do you study?"},
@@ -593,6 +620,7 @@ const T={
  tab1:{tr:"Üniversiteye yol",en:"Route to uni"}, tab2:{tr:"Duraklar",en:"Stops"}, near:{tr:"Yakındaki duraklar",en:"Stops nearby"},
  "mv-h":{tr:"Üç adımda yerin hazır.",en:"Three steps to your place."},
  s1h:{tr:"Talep gönder",en:"Send a request"}, s1:{tr:"Formdan veya WhatsApp’tan yurt yönetimine ne zamandan itibaren yer aradığını yaz.",en:"Tell the dorm management via the form or WhatsApp when you need a place."},
+ s1go:{tr:"Forma git",en:"Go to the form"}, s2go:{tr:"Randevu iste",en:"Ask for a visit"},
  s2h:{tr:"Yurdu gez",en:"Visit"}, s2:{tr:"Bir randevu ayarlarsınız. Odaları ve yurdu görür, sorularını sorarsın.",en:"You arrange a visit, see the rooms and the house and ask your questions."},
  s3h:{tr:"Taşın",en:"Move in"}, s3:{tr:"Yer boşsa sözleşmeyi ve taşınma gününü konuşursunuz.",en:"If a place is free, you agree on the contract and your moving day."},
  "ct-h":{tr:"Bize doğrudan sor.",en:"Ask us directly."},
@@ -600,11 +628,16 @@ const T={
  role:{tr:"Yurt yönetimi · Almanca ve Türkçe",en:"Dorm management · German and Turkish"},
  tel:{tr:"Telefon",en:"Phone"}, addr:{tr:"Adres",en:"Address"}, hours:{tr:"Ulaşım saatleri",en:"Available"}, "hours-v":{tr:"[Saatler eklenecek]",en:"[Add hours]"},
  wa:{tr:"WhatsApp’tan yaz",en:"Message on WhatsApp"},
- req:{tr:"Talebin",en:"Your request"}, name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"}, from:{tr:"Taşınma tarihi",en:"Move in from"}, msg:{tr:"Mesaj (isteğe bağlı)",en:"Message (optional)"},
+ name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"},
+ back:{tr:"Geri",en:"Back"}, reach:{tr:"E-posta veya telefon",en:"Email or phone"},
+ st0:{tr:"Konu nedir?",en:"What is it about?"}, st1:{tr:"Nerede okuyorsun?",en:"Where do you study?"}, st2:{tr:"Ne zamandan itibaren yer arıyorsun?",en:"When do you need the place?"}, st3:{tr:"Sana nasıl ulaşalım?",en:"How can we reach you?"},
+ "o-place":{tr:"Yer arıyorum",en:"I’m looking for a place"}, "o-visit":{tr:"Yurdu gezmek istiyorum",en:"I’d like to visit the house"}, "o-ask":{tr:"Bir sorum var",en:"I have a question"},
+ "o-other":{tr:"Başka bir üniversite",en:"Other university"}, "o-uopen":{tr:"Henüz belli değil",en:"Not decided yet"},
+ "o-now":{tr:"En kısa zamanda",en:"As soon as possible"}, "o-ss":{tr:"Yaz döneminde",en:"For the summer semester"}, "o-ws":{tr:"Kış döneminde",en:"For the winter semester"}, "o-wopen":{tr:"Henüz bilmiyorum",en:"I don’t know yet"},
  consent:{tr:"Bilgilerimin talebimin işlenmesi için saklanmasına izin veriyorum.",en:"My details may be stored to handle this request."},
  send:{tr:"E-postayla gönder",en:"Send by email"}, sentbtn:{tr:"E-posta açıldı",en:"Mail opened"},
  promise:{tr:"Yurt yönetimi genellikle 2 gün içinde sana geri döner.",en:"The dorm manager usually gets back to you within 2 days."},
- err:{tr:"Lütfen adını, geçerli bir e-posta adresini gir ve onay kutusunu işaretle.",en:"Please enter your name and a valid email address, and tick the box."},
+ err:{tr:"Lütfen adını ve geçerli bir e-posta adresi ya da telefon numarası gir ve onay kutusunu işaretle.",en:"Please enter your name and a valid email address or phone number, and tick the box."},
  consent2:{tr:"Bilgilerimin talebimi yanıtlamak için kullanılmasını kabul ediyorum. Ayrıntılar <a href=\"https://vib-dortmund.de/datenschutz\" target=\"_blank\" rel=\"noopener\">gizlilik politikasında</a>.",en:"I agree that my details are used to answer my request. More in the <a href=\"https://vib-dortmund.de/datenschutz\" target=\"_blank\" rel=\"noopener\">privacy policy</a>."},
  sent:{tr:"E-posta programın, dortmund01@gmail.com adresine hazır talebinle açılıyor. Sadece göndermen yeterli.",en:"Your email app opens with the finished request to dortmund01@gmail.com. Just hit send."},
  legal:{tr:"<a href=\"https://vib-dortmund.de/impressum\">Künye</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Gizlilik</a>",en:"<a href=\"https://vib-dortmund.de/impressum\">Legal notice</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Privacy</a>"},
@@ -620,16 +653,18 @@ const T={
  q8:{tr:"Misafir kabul edebilir miyim?",en:"Can I have visitors?"}, q8a:{tr:"<span class=\"todo\">[Kural eklenecek]</span>",en:"<span class=\"todo\">[Add rule]</span>"},
  credits:{tr:"Harita verileri © OpenStreetMap katkıcıları · Sefer verileri VRR",en:"Map data © OpenStreetMap contributors · Timetable data VRR"},
 };
-const MSG={de:"Selam, ich fange im Sommersemester an der TU Dortmund an und suche ab März einen Platz. Kann ich vorher vorbeikommen und mir alles ansehen?",
- tr:"Selamün aleyküm, yaz döneminde TU Dortmund’da okumaya başlıyorum ve Mart’tan itibaren yer arıyorum. Önceden gelip yurdu görebilir miyim?",
- en:"Hi, I’m starting at TU Dortmund in the summer semester and need a place from March. Can I come by and have a look first?"};
+const PH={
+ de:{name:"Vor- und Nachname",mail:"name@beispiel.de",msg:"Zum Beispiel: Kann ich vorher vorbeikommen und mir alles ansehen?",menu:"Menü",count:(a,b)=>`Schritt ${a} von ${b}`,opt:"Nachricht (optional)",ask:"Deine Frage",edit:"ändern",errAsk:"Bitte schreib uns noch deine Frage."},
+ tr:{name:"Adın ve soyadın",mail:"ad@ornek.com",msg:"Örneğin: Önceden gelip yurdu görebilir miyim?",menu:"Menü",count:(a,b)=>`Adım ${a}/${b}`,opt:"Mesaj (isteğe bağlı)",ask:"Sorun",edit:"değiştir",errAsk:"Lütfen sorunu da yaz."},
+ en:{name:"First and last name",mail:"name@example.com",msg:"For example: Can I come by and have a look first?",menu:"Menu",count:(a,b)=>`Step ${a} of ${b}`,opt:"Message (optional)",ask:"Your question",edit:"change",errAsk:"Please add your question."},
+};
 const L={
  de:{min:"Min.",walk:"Fuß",onfoot:"zu Fuß",km:"ca. 1 km",to:x=>`Bis „${x}“`,dest:(n,s)=>`${n} · ${s}`,hbf:"Zum Hauptbahnhof",stopTo:x=>`Zur Haltestelle ${x}`,fh:"Zur FH, Sonnenstraße 96",
-     every:"6 Min., alle 15 Min.",change:"dort umsteigen",approx5:"ca. 5 Min.",alt462:"alternativ Bus 462",re:"ca. 10 Min., z. B. RE11",alt:"alternativ U49, oder U41 ab Münsterstraße",regional:"Fern- und Regionalverkehr",other:"Andere Hochschule",campus:"Zum Campus",approx10:"ca. 10 Min.",re6:"ca. 20 Min., alternativ RE1",home:"Bachstraße"},
+     every:"6 Min., alle 15 Min.",change:"dort umsteigen",approx5:"ca. 5 Min.",alt462:"alternativ Bus 462",re:"ca. 10 Min., z. B. RE11",alt:"alternativ U49, oder U41 ab Münsterstraße",regional:"Fern- und Regionalverkehr",campus:"Zum Campus",approx10:"ca. 10 Min.",re6:"ca. 20 Min., alternativ RE1",home:"Bachstraße"},
  tr:{min:"dk.",walk:"Yürü",onfoot:"yürüme",km:"yakl. 1 km",to:x=>`„${x}“ durağına kadar`,dest:(n,s)=>`${n} · ${s}`,hbf:"Ana istasyona (Hbf) yürü",stopTo:x=>`${x} durağına yürü`,fh:"FH’ye yürü, Sonnenstraße 96",
-     every:"6 dk., 15 dakikada bir",change:"burada aktarma yap",approx5:"yakl. 5 dk.",alt462:"alternatif: 462 otobüsü",re:"yakl. 10 dk., örn. RE11",alt:"alternatif: U49 ya da Münsterstraße’den U41",regional:"Şehirlerarası ve bölgesel trenler",other:"Başka bir üniversite",campus:"Kampüse yürü",approx10:"yakl. 10 dk.",re6:"yakl. 20 dk., alternatif RE1",home:"Bachstraße"},
+     every:"6 dk., 15 dakikada bir",change:"burada aktarma yap",approx5:"yakl. 5 dk.",alt462:"alternatif: 462 otobüsü",re:"yakl. 10 dk., örn. RE11",alt:"alternatif: U49 ya da Münsterstraße’den U41",regional:"Şehirlerarası ve bölgesel trenler",campus:"Kampüse yürü",approx10:"yakl. 10 dk.",re6:"yakl. 20 dk., alternatif RE1",home:"Bachstraße"},
  en:{min:"min",walk:"Walk",onfoot:"on foot",km:"approx. 1 km",to:x=>`To “${x}”`,dest:(n,s)=>`${n} · ${s}`,hbf:"Walk to the main station",stopTo:x=>`Walk to the ${x} stop`,fh:"Walk to the FH, Sonnenstraße 96",
-     every:"6 min, every 15 min",change:"change here",approx5:"approx. 5 min",alt462:"or bus 462",re:"approx. 10 min, e.g. RE11",alt:"or U49, or U41 from Münsterstraße",regional:"Long-distance and regional trains",other:"Other university",campus:"Walk to campus",approx10:"approx. 10 min",re6:"approx. 20 min, or RE1",home:"Bachstraße"},
+     every:"6 min, every 15 min",change:"change here",approx5:"approx. 5 min",alt462:"or bus 462",re:"approx. 10 min, e.g. RE11",alt:"or U49, or U41 from Münsterstraße",regional:"Long-distance and regional trains",campus:"Walk to campus",approx10:"approx. 10 min",re6:"approx. 20 min, or RE1",home:"Bachstraße"},
 };
 const META={ov:{z:14,x0:8528.418133333333,y0:5446.372074623626,w:955,h:880},near:{z:16,x0:34123.776,y0:21785.341981146346,w:839,h:1124}};
 function pos(m,lat,lon){const n=2**m.z,x=(lon+180)/360*n,y=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n;
@@ -674,9 +709,6 @@ function renderLists(){
   const l=L[lang];
   $("#stops").innerHTML=STOPS.map(s=>`<div class="row"><div class="main"><div class="t1">${s.n}</div><div class="t2">${s.m>=1000?l.km:s.m+" m"} ${l.onfoot}</div></div><span class="lines">${s.l.map(x=>chip(...x)).join("")}</span></div>`).join("");
   $("#unis").innerHTML=UNIS.map(u=>`<button class="row" role="radio" data-id="${u.id}" aria-checked="false"><svg class="check"><use href="#i-check"/></svg><span class="main"><span class="t1">${u.n}</span><br><span class="t2">${sOf(u)}</span></span><span class="val">${u.min} ${l.min}</span></button>`).join("");
-  const sel=$("#f-uni").selectedIndex;
-  $("#f-uni").innerHTML=UNIS.filter(u=>u.id!=="hbf").map(u=>`<option>${u.n} (${u.s})</option>`).join("")+`<option>${l.other}</option>`;
-  $("#f-uni").selectedIndex=sel<0?0:sel;
   select(current);
 }
 function select(id){
@@ -690,39 +722,81 @@ function select(id){
   if(u.at){const a=pos(META.ov,...HOME),b=pos(META.ov,...u.at);line.setAttribute("x1",a.px);line.setAttribute("y1",a.py);line.setAttribute("x2",b.px);line.setAttribute("y2",b.py);line.style.display=""}
   else line.style.display="none";
 }
+const menuBtn=$(".menu"), nav=$("#nav");
+function setMenu(o){nav.classList.toggle("open",o);menuBtn.setAttribute("aria-expanded",o)}
+menuBtn.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest(".bar"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);menuBtn.focus()}});
 function setLang(x){
-  const msg=$("#f-msg"), untouched=!msg.value||msg.value===MSG[lang];
   lang=x; document.documentElement.lang=x;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const t=T[el.dataset.i18n];el.innerHTML=x==="de"||!t?el.dataset.de:t[x]});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===x));
-  if(untouched) msg.value=MSG[x];
-  renderLists();
+  $("#f-name").placeholder=PH[x].name; $("#f-reach").placeholder=PH[x].mail; $("#f-msg").placeholder=PH[x].msg; menuBtn.setAttribute("aria-label",PH[x].menu);
+  renderLists(); renderForm();
   try{localStorage.setItem("lang",x)}catch(e){}
 }
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.lang)});
 $("#unis").addEventListener("click",e=>{const b=e.target.closest(".row");if(b){select(b.dataset.id);showTab("ov")}});
 function showTab(t){[["ov",ov],["near",near]].forEach(([k,el])=>{el.hidden=k!==t;$("#tab-"+k).setAttribute("aria-selected",k===t)})}
 $("#tab-ov").onclick=()=>showTab("ov");$("#tab-near").onclick=()=>showTab("near");
+/* Anfrage in Schritten. Wer nur eine Frage hat, überspringt Hochschule und Einzug. */
+const steps=[...document.querySelectorAll("#form .step")], KEYS=["topic","uni","when"], pick={};
+let step=0, moving=false;
+const path=()=>pick.topic==="ask"?[0,3]:[0,1,2,3];
+const optEl=k=>document.querySelector(`.opts[data-key="${k}"] [data-v="${pick[k]}"]`);
+const optDe=k=>{const s=optEl(k).querySelector("span");return s.dataset.de||s.textContent};
+function renderForm(){
+  const p=path(), i=p.indexOf(step), ph=PH[lang], ask=pick.topic==="ask";
+  steps.forEach((s,n)=>s.hidden=n!==step);
+  $("#f-back").hidden=i===0; $("#f-count").textContent=ph.count(i+1,p.length);
+  $(".track i").style.transform=`scaleX(${(i+1)/p.length})`;
+  document.querySelectorAll(".opts").forEach(o=>o.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",pick[o.dataset.key]===b.dataset.v)));
+  $("#l-msg").textContent=ask?ph.ask:ph.opt; $("#f-msg").required=ask;
+  $("#f-picked").innerHTML=p.slice(0,-1).filter(n=>pick[KEYS[n]]).map(n=>{const t=optEl(KEYS[n]).textContent;return `<button type="button" data-go="${n}" aria-label="${t}, ${ph.edit}">${t}</button>`}).join("");
+}
+function go(n){step=n;$("#err").hidden=true;renderForm();steps[n].querySelector("h3").focus({preventScroll:true});
+  const f=$("#form"), y=f.getBoundingClientRect().top; if(y<0) f.scrollIntoView()}
+const nextOpen=()=>path().find(n=>n===3||!pick[KEYS[n]]);
+$("#form").addEventListener("click",e=>{
+  const chip=e.target.closest("[data-go]"); if(chip) return go(+chip.dataset.go);
+  if(e.target.closest("#f-back")){const p=path();return go(p[p.indexOf(step)-1])}
+  const b=e.target.closest(".opt"); if(!b||moving) return;
+  pick[b.parentElement.dataset.key]=b.dataset.v; renderForm(); b.classList.add("hop"); moving=true;
+  setTimeout(()=>{moving=false;b.classList.remove("hop");go(nextOpen())},matchMedia("(prefers-reduced-motion:reduce)").matches?0:260)});
+document.querySelectorAll("[data-topic]").forEach(a=>a.addEventListener("click",()=>{pick.topic=a.dataset.topic;go(nextOpen())}));
+const isMail=x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x), isTel=x=>/^\+?[\d\s()\/.-]+$/.test(x)&&x.replace(/\D/g,"").length>=7;
+function mailUrl(){
+  const v=id=>$(id).value.trim(), ask=pick.topic==="ask";
+  const body=[`Anliegen: ${optDe("topic")}`,`Name: ${v("#f-name")}`,`${isMail(v("#f-reach"))?"E-Mail":"Telefon"}: ${v("#f-reach")}`,
+    ...(ask?[]:[`Hochschule: ${optDe("uni")}`,`Einzug: ${optDe("when")}`]),"",v("#f-msg")].join("\n");
+  const subj={place:"Platzanfrage",visit:"Besichtigung",ask:"Frage"}[pick.topic];
+  return "mailto:dortmund01@gmail.com?subject="+encodeURIComponent(`${subj} Wohnheim – ${v("#f-name")}`)+"&body="+encodeURIComponent([...body].slice(0,1800).join(""));
+}
 $("#form").addEventListener("submit",e=>{e.preventDefault();
   const btn=$("#form .send");
-  if(btn.classList.contains("is-sent")) return;               /* Doppelklick: nicht zweimal öffnen */
-  const v=id=>$(id).value.trim(), uni=$("#f-uni").selectedOptions[0]?.text||"";
-  const okName=v("#f-name").length>1, okMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("#f-reach"));
-  $("#f-name").setAttribute("aria-invalid",!okName); $("#f-reach").setAttribute("aria-invalid",!okMail);
-  const okOk=$("#f-ok").checked; $(".consent").classList.toggle("bad",!okOk);
-  if(!okName||!okMail||!okOk){$("#err").hidden=false;(!okName?$("#f-name"):!okMail?$("#f-reach"):$("#f-ok")).focus();return}
+  if(step!==3||btn.classList.contains("is-sent")) return;      /* Doppelklick: nicht zweimal öffnen */
+  const v=id=>$(id).value.trim(), okName=v("#f-name").length>1, okReach=isMail(v("#f-reach"))||isTel(v("#f-reach"));
+  const okMsg=pick.topic!=="ask"||v("#f-msg").length>1, okOk=$("#f-ok").checked;
+  $("#f-name").setAttribute("aria-invalid",!okName); $("#f-reach").setAttribute("aria-invalid",!okReach); $("#f-msg").setAttribute("aria-invalid",!okMsg);
+  $(".consent").classList.toggle("bad",!okOk);
+  if(!okName||!okReach||!okMsg||!okOk){
+    const onlyMsg=okName&&okReach&&okOk;
+    $("#err").textContent=onlyMsg?PH[lang].errAsk:(lang==="de"?$("#err").dataset.de:T.err[lang]);
+    $("#err").hidden=false;(!okName?$("#f-name"):!okReach?$("#f-reach"):!okMsg?$("#f-msg"):$("#f-ok")).focus();return}
   $("#err").hidden=true;
-  const body=`Name: ${v("#f-name")}\nE-Mail: ${v("#f-reach")}\nHochschule: ${uni}\nEinzug ab: ${v("#f-date")}\n\n${v("#f-msg")}`;
-  location.href="mailto:dortmund01@gmail.com?subject="+encodeURIComponent("Platzanfrage Wohnheim – "+v("#f-name"))+"&body="+encodeURIComponent(body.slice(0,1800));
+  location.href=mailUrl();
   btn.classList.add("is-sent"); $("#sent").hidden=false;
   setTimeout(()=>btn.classList.remove("is-sent"),6000)});
 $("#f-ok").addEventListener("change",()=>$(".consent").classList.remove("bad"));
-["#f-name","#f-reach"].forEach(id=>$(id).addEventListener("input",e=>e.target.removeAttribute("aria-invalid")));
+["#f-name","#f-reach","#f-msg"].forEach(id=>$(id).addEventListener("input",e=>e.target.removeAttribute("aria-invalid")));
+/* FAQ: immer nur eine Frage offen (Absicherung für Browser ohne <details name>) */
+const faqs=[...document.querySelectorAll(".faq details")];
+faqs.forEach(d=>d.addEventListener("toggle",()=>{if(d.open)faqs.forEach(o=>{if(o!==d)o.open=false})}));
 let start="de";
 const h=location.hash.slice(1);
 if(["de","tr","en"].includes(h)) start=h;
 else{try{const s=localStorage.getItem("lang");if(["de","tr","en"].includes(s))start=s}catch(e){}}
-$("#f-msg").value=MSG.de;
 setLang(start);
 </script>
 
