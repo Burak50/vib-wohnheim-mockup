@@ -292,6 +292,10 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 .btn.send.is-sent .done{transform:none;opacity:1}
 .btn.send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
 .btn.send.is-sent svg{transition:stroke-dashoffset .45s .2s ease-out;stroke-dashoffset:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--label2);margin:4px 0 14px;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--tint)}
+.consent a{color:var(--tint)}
+.consent.bad span{color:#c0392b}
 .promise{font-size:15px;color:var(--label2);margin:0 0 12px}
 .err{color:#c0392b;font-size:15px;margin:10px 0 0}
 .field input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #c0392b;border-radius:8px}
@@ -321,7 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="lang" role="group" aria-label="Sprache / Dil / Language">
       <button data-lang="de" lang="de" aria-pressed="true">DE</button><button data-lang="tr" lang="tr" aria-pressed="false">TR</button><button data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn cta-top" href="#kontakt"><span data-i18n="cta">Platz anfragen</span><span class="arr" aria-hidden="true"></span></a>
+    <a class="btn cta-top" href="#kontakt" data-i18n="cta">Platz anfragen</a>
   </div>
 </header>
 
@@ -329,9 +333,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="who" data-i18n="who">Dortmund Merkez Efendi · für muslimische Studierende</p>
       <h1 data-i18n="h1">Dein Zuhause für das Studium. <span>Mitten in Dortmund.</span></h1>
-      <p class="sub" data-i18n="herosub">Schlafplatz, Lernraum, drei frische Halal-Mahlzeiten am Tag, islamischer Unterricht und Mentoring im Haus, alles in einer Wohnkostenpauschale. Bachstraße 5–7, 13&nbsp;Minuten bis zum Hauptbahnhof.</p>
+      <p class="sub" data-i18n="herosub">Für muslimische Studenten in Dortmund: Schlafplatz, Lernraum, drei frische Halal-Mahlzeiten am Tag, islamischer Unterricht und Mentoring im Haus, alles in einer Wohnkostenpauschale. Bachstraße 5–7, 13&nbsp;Minuten bis zum Hauptbahnhof.</p>
       <div class="actions"><a class="btn" href="#kontakt"><span data-i18n="cta">Platz anfragen</span><span class="arr" aria-hidden="true"></span></a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
     </div>
     <div class="hero-photo">
@@ -369,7 +372,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="sec" id="angebot">
   <div class="wrap offer">
     <div>
-      <h2 data-i18n="offer-h">Alles drin. Du kümmerst dich ums Studium.</h2>
+      <h2 data-i18n="offer-h">Was in den 300&nbsp;€ steckt.</h2>
       <p class="sub" data-i18n="offer-sub">Eine Wohnkostenpauschale im Monat, und der Alltag ist geregelt. Du musst nicht selbst kochen und brauchst keine eigenen Möbel.</p>
     </div>
     <div class="receipt">
@@ -387,10 +390,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="perks">
       <div><h3 data-i18n="p1h">Frisch &amp; halal</h3><p data-i18n="p1">Frühstück, Mittag- und Abendessen. Selbst kochen musst du nicht.</p></div>
-      <div><h3 data-i18n="p2h">Ruhig schlafen</h3><p data-i18n="p2">Ein eigener Schlafbereich, getrennt von den Lernräumen. Pro Zimmer wohnen 4–6 Studierende.</p></div>
+      <div><h3 data-i18n="p2h">Schlafen</h3><p data-i18n="p2">Die Schlafzimmer liegen getrennt von den Lernräumen. Pro Zimmer wohnen 4–6 Studierende.</p></div>
       <div><h3 data-i18n="p3h">Platz zum Lernen</h3><p data-i18n="p3">Möblierte Lernräume mit Arbeitstisch für jeden und Stauraum für deine Bücher.</p></div>
-      <div><h3 data-i18n="p4h">Sauber</h3><p data-i18n="p4">Hohe Hygienestandards in allen Räumen, von der Küche bis zum Waschraum.</p></div>
-      <div><h3 data-i18n="p5h">Gemeinschaft</h3><p data-i18n="p5">Eine sichere, vertrauensvolle Gemeinschaft, in der respektvoller Umgang zählt.</p></div>
+      <div><h3 data-i18n="p4h">Sauber</h3><p data-i18n="p4">Küche, Bäder und Gemeinschaftsräume werden regelmäßig geputzt. <span class="todo">[Putzplan: wer, wie oft?]</span></p></div>
+      <div><h3 data-i18n="p5h">Gemeinschaft</h3><p data-i18n="p5">Ihr esst, betet und lernt zusammen. Bei Fragen zum Studium hilft dir jemand, der es schon kennt.</p></div>
       <div><h3 data-i18n="p6h">Nah an der Uni</h3><p data-i18n="p6">TU, FH und Hauptbahnhof sind schnell erreichbar, Bochum und Hamm per Regionalzug.</p></div>
     </div>
   </div>
@@ -523,7 +526,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <div class="area"><label for="f-msg" data-i18n="msg">Nachricht (optional)</label><textarea id="f-msg"></textarea></div>
           
         </div>
-        <div><p class="promise" data-i18n="promise">Die Wohnheimleitung meldet sich in der Regel innerhalb von 2 Tagen bei dir.</p><button class="btn send" type="submit"><span class="lbl" data-i18n="send">Anfrage senden</span><span class="arr" aria-hidden="true"></span><span class="done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sentbtn">Mail geöffnet</span></span></button><p class="err" id="err" role="alert" hidden data-i18n="err">Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.</p></div>
+        <div><label class="consent"><input type="checkbox" id="f-ok" required><span data-i18n="consent2">Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Mehr dazu in der <a href="https://vib-dortmund.de/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
+<p class="promise" data-i18n="promise">Die Wohnheimleitung meldet sich in der Regel innerhalb von 2 Tagen bei dir.</p><button class="btn send" type="submit"><span class="lbl" data-i18n="send">Per E-Mail senden</span><span class="arr" aria-hidden="true"></span><span class="done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sentbtn">Mail geöffnet</span></span></button><p class="err" id="err" role="alert" hidden data-i18n="err">Bitte gib deinen Namen und eine gültige E-Mail-Adresse an und setz das Häkchen.</p></div>
         <p class="sent" id="sent" hidden data-i18n="sent">Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage an dortmund01@gmail.com. Du musst sie dort nur noch absenden.</p>
       </form>
     </div>
@@ -551,20 +555,20 @@ const T={
  cta:{tr:"Yer talep et",en:"Request a place"}, cta2:{tr:"Üniversiteye yolu gör",en:"See your route to uni"},
  who:{tr:"Dortmund Merkez Efendi · Müslüman öğrenciler için",en:"Dortmund Merkez Efendi · for Muslim students"},
  h1:{tr:"Öğrencilik yıllarında yuvan. <span>Dortmund’un tam merkezinde.</span>",en:"Your home while you study. <span>Right in Dortmund.</span>"},
- herosub:{tr:"Yatak, çalışma odası, günde üç taze helal öğün, yurtta İslami dersler ve mentorluk; hepsi tek bir aylık konaklama ücretine dahil. Bachstraße 5–7, Ana Tren İstasyonu’na 13&nbsp;dakika.",en:"A bed, study rooms, three fresh halal meals a day, Islamic classes and mentoring in the house, all in one monthly fee. Bachstraße 5–7, 13&nbsp;minutes to Dortmund main station."},
+ herosub:{tr:"Dortmund’daki Müslüman öğrenciler için: yatak, çalışma odası, günde üç taze helal öğün, yurtta İslami dersler ve mentorluk; hepsi tek bir aylık konaklama ücretine dahil. Bachstraße 5–7, Ana Tren İstasyonu’na 13&nbsp;dakika.",en:"For Muslim students in Dortmund: a bed, study rooms, three fresh halal meals a day, Islamic classes and mentoring in the house, all in one monthly fee. Bachstraße 5–7, 13&nbsp;minutes to Dortmund main station."},
  "ex-sv":{tr:"Örnek fotoğraf, Street View gelecek",en:"Sample photo, Street View to follow"},
  ph7:{tr:"Mescidimiz",en:"Our mesjid"}, ph8:{tr:"Mihrap",en:"Mihrab"},
  ph0:{tr:"Bachstraße’deki yurdumuz",en:"Our house on Bachstraße"}, ex:{tr:"Örnek fotoğraf",en:"Sample photo"},
  sv:{tr:"Gerçek binayı Google Street View’da gör ↗",en:"See the real building on Google Street View ↗"},
  photos:{tr:"Örnek fotoğraflar, Wikimedia Commons",en:"Sample photos via Wikimedia Commons"},
  "gal-sub":{tr:"Mescit ve çalışma odası yurdumuzdan gerçek fotoğraflardır. Yatak odası ve yemekhane için, kendi fotoğraflarımız gelene kadar örnek resimler gösteriyoruz.",en:"The mesjid and study room are real photos from the house. For the bedroom and dining room we show samples until our own photos are ready."},
- "offer-h":{tr:"Her şey dahil. Sen derslerine odaklan.",en:"Everything included. You focus on your studies."},
+ "offer-h":{tr:"300&nbsp;€’ya neler dahil.",en:"What the €300 covers."},
  "offer-sub":{tr:"Ayda tek bir konaklama ücreti ve günlük hayatın düzende. Yemek pişirmen ya da kendi eşyanı getirmen gerekmez.",en:"One monthly fee and daily life is sorted. No cooking and no furniture of your own needed."},
  p1h:{tr:"Taze ve helal",en:"Fresh &amp; halal"}, p1:{tr:"Kahvaltı, öğle ve akşam yemeği. Yemek pişirmek zorunda değilsin.",en:"Breakfast, lunch and dinner. You don’t have to cook."},
- p2h:{tr:"Huzurlu uyku",en:"Sleep well"}, p2:{tr:"Çalışma odalarından ayrı bir yatak bölümü. Her odada 4–6 öğrenci kalır.",en:"A separate sleeping area, apart from the study rooms. 4–6 students share a room."},
+ p2h:{tr:"Uyku",en:"Sleeping"}, p2:{tr:"Yatak odaları çalışma odalarından ayrıdır. Her odada 4–6 öğrenci kalır.",en:"Bedrooms are separate from the study rooms. 4–6 students share a room."},
  p3h:{tr:"Çalışma alanı",en:"Room to study"}, p3:{tr:"Herkese bir çalışma masası ve kitapların için yer olan döşeli çalışma odaları.",en:"Furnished study rooms with a desk for everyone and space for your books."},
- p4h:{tr:"Temizlik",en:"Clean"}, p4:{tr:"Mutfaktan banyoya, tüm alanlarda yüksek hijyen standartları.",en:"High hygiene standards everywhere, from the kitchen to the washrooms."},
- p5h:{tr:"Kardeşlik",en:"Community"}, p5:{tr:"Saygılı davranışın önemli olduğu güvenli ve güvenilir bir ortam.",en:"A safe, trusting community where respect for one another matters."},
+ p4h:{tr:"Temizlik",en:"Clean"}, p4:{tr:"Mutfak, banyolar ve ortak alanlar düzenli olarak temizlenir. <span class=\"todo\">[Temizlik planı: kim, ne sıklıkla?]</span>",en:"The kitchen, bathrooms and shared rooms are cleaned regularly. <span class=\"todo\">[Cleaning plan: who, how often?]</span>"},
+ p5h:{tr:"Kardeşlik",en:"Community"}, p5:{tr:"Birlikte yer, birlikte namaz kılar, birlikte ders çalışırsınız. Okulla ilgili sorularında yolu bilen biri yardım eder.",en:"You eat, pray and study together. If you have questions about your course, someone who has been there helps."},
  p6h:{tr:"Üniversiteye yakın",en:"Close to uni"}, p6:{tr:"TU, FH ve Ana Tren İstasyonu yakında; Bochum ve Hamm bölgesel trenle.",en:"TU, FH and the main station are close; Bochum and Hamm by regional train."},
  "rc-h":{tr:"Aylık konaklama ücretine dahil olanlar",en:"What your monthly fee covers"},
  r1:{tr:"Yatak ve çalışma masası",en:"A bed and a desk"}, r2:{tr:"Günde üç taze helal öğün",en:"Three fresh halal meals a day"}, r3:{tr:"İslami dersler ve mentorluk",en:"Islamic classes and mentoring"}, r4:{tr:"Yan giderler",en:"Utilities"},
@@ -598,9 +602,10 @@ const T={
  wa:{tr:"WhatsApp’tan yaz",en:"Message on WhatsApp"},
  req:{tr:"Talebin",en:"Your request"}, name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"}, from:{tr:"Taşınma tarihi",en:"Move in from"}, msg:{tr:"Mesaj (isteğe bağlı)",en:"Message (optional)"},
  consent:{tr:"Bilgilerimin talebimin işlenmesi için saklanmasına izin veriyorum.",en:"My details may be stored to handle this request."},
- send:{tr:"Talebi gönder",en:"Send request"}, sentbtn:{tr:"E-posta açıldı",en:"Mail opened"},
+ send:{tr:"E-postayla gönder",en:"Send by email"}, sentbtn:{tr:"E-posta açıldı",en:"Mail opened"},
  promise:{tr:"Yurt yönetimi genellikle 2 gün içinde sana geri döner.",en:"The dorm manager usually gets back to you within 2 days."},
- err:{tr:"Lütfen adını ve geçerli bir e-posta adresi gir.",en:"Please enter your name and a valid email address."},
+ err:{tr:"Lütfen adını, geçerli bir e-posta adresini gir ve onay kutusunu işaretle.",en:"Please enter your name and a valid email address, and tick the box."},
+ consent2:{tr:"Bilgilerimin talebimi yanıtlamak için kullanılmasını kabul ediyorum. Ayrıntılar <a href=\"https://vib-dortmund.de/datenschutz\" target=\"_blank\" rel=\"noopener\">gizlilik politikasında</a>.",en:"I agree that my details are used to answer my request. More in the <a href=\"https://vib-dortmund.de/datenschutz\" target=\"_blank\" rel=\"noopener\">privacy policy</a>."},
  sent:{tr:"E-posta programın, dortmund01@gmail.com adresine hazır talebinle açılıyor. Sadece göndermen yeterli.",en:"Your email app opens with the finished request to dortmund01@gmail.com. Just hit send."},
  legal:{tr:"<a href=\"https://vib-dortmund.de/impressum\">Künye</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Gizlilik</a>",en:"<a href=\"https://vib-dortmund.de/impressum\">Legal notice</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Privacy</a>"},
  "brand-sub":{tr:"Dortmund öğrenci yurdu",en:"Student residence Dortmund"},
@@ -704,12 +709,14 @@ $("#form").addEventListener("submit",e=>{e.preventDefault();
   const v=id=>$(id).value.trim(), uni=$("#f-uni").selectedOptions[0]?.text||"";
   const okName=v("#f-name").length>1, okMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("#f-reach"));
   $("#f-name").setAttribute("aria-invalid",!okName); $("#f-reach").setAttribute("aria-invalid",!okMail);
-  if(!okName||!okMail){$("#err").hidden=false;(okName?$("#f-reach"):$("#f-name")).focus();return}
+  const okOk=$("#f-ok").checked; $(".consent").classList.toggle("bad",!okOk);
+  if(!okName||!okMail||!okOk){$("#err").hidden=false;(!okName?$("#f-name"):!okMail?$("#f-reach"):$("#f-ok")).focus();return}
   $("#err").hidden=true;
   const body=`Name: ${v("#f-name")}\nE-Mail: ${v("#f-reach")}\nHochschule: ${uni}\nEinzug ab: ${v("#f-date")}\n\n${v("#f-msg")}`;
   location.href="mailto:dortmund01@gmail.com?subject="+encodeURIComponent("Platzanfrage Wohnheim – "+v("#f-name"))+"&body="+encodeURIComponent(body.slice(0,1800));
   btn.classList.add("is-sent"); $("#sent").hidden=false;
   setTimeout(()=>btn.classList.remove("is-sent"),6000)});
+$("#f-ok").addEventListener("change",()=>$(".consent").classList.remove("bad"));
 ["#f-name","#f-reach"].forEach(id=>$(id).addEventListener("input",e=>e.target.removeAttribute("aria-invalid")));
 let start="de";
 const h=location.hash.slice(1);
