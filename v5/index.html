@@ -1,7 +1,16 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Studentenwohnheim Dortmund Merkez Efendi</title>
+<meta name="description" content="Studentenwohnheim für muslimische Studenten in Dortmund: Schlafplatz, Lernraum, 3 Halal-Mahlzeiten, Unterricht und Mentoring für ca. 300 € im Monat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studentenwohnheim Merkez Efendi · Dortmund">
+<meta property="og:description" content="Schlafplatz, Lernraum, 3 Halal-Mahlzeiten, Unterricht und Mentoring für ca. 300 € im Monat. Bachstraße 5–7, Dortmund.">
+<meta property="og:image" content="https://burak50.github.io/vib-wohnheim-mockup/v5/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/vib.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Semi+Condensed:wght@600&family=Doto:wght@700;900&display=swap">
+</head><body>
 <style>
 /* Layout: Apple foundations (system type, inset lists, contrast) + three things from the house's own world:
    a Dortmund street sign, a departure board, and an 8-point star pattern in the one dark band.
@@ -263,6 +272,30 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 .switch:checked{background:#248a3d}
 .switch:checked::after{transform:translateX(20px)}
 @media (prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+
+/* Mikro-Interaktionen (Issue #3): Arrow relay, Plus to cross, To Sent + Checkmark draw */
+.btn{white-space:nowrap}
+.bar nav a{white-space:nowrap}
+@media (max-width:1120px){.bar nav{display:none}.lang{margin-left:auto}}
+.btn .arr{position:relative;display:inline-block;width:1em;height:1em;overflow:hidden;flex:none}
+.btn .arr::before,.btn .arr::after{content:"→";position:absolute;inset:0;line-height:1;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn .arr::after{transform:translateX(-130%)}
+.btn:hover .arr::before,.btn:focus-visible .arr::before{transform:translateX(130%)}
+.btn:hover .arr::after,.btn:focus-visible .arr::after{transform:none}
+.faq summary::after{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+.btn.send{position:relative;overflow:hidden;min-width:230px;transition:background-color .3s}
+.btn.send .lbl,.btn.send .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.btn.send .done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;white-space:nowrap}
+.btn.send.is-sent{background:#1f7a4a}
+.btn.send.is-sent .lbl,.btn.send.is-sent .arr{transform:translateY(-120%);opacity:0}
+.btn.send.is-sent .done{transform:none;opacity:1}
+.btn.send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.btn.send.is-sent svg{transition:stroke-dashoffset .45s .2s ease-out;stroke-dashoffset:0}
+.promise{font-size:15px;color:var(--label2);margin:0 0 12px}
+.err{color:#c0392b;font-size:15px;margin:10px 0 0}
+.field input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #c0392b;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.btn .arr::before,.btn .arr::after,.btn.send,.btn.send *,.faq summary::after{transition:none!important}}
 .sent{background:var(--tint-fill);color:var(--label);border-radius:var(--r-m);padding:14px 16px;font-size:15px}
 @media (max-width:480px){.field{flex-direction:column;align-items:stretch;gap:0;padding:10px 16px}.field label{width:auto;font-size:13px;color:var(--label2)}.field input,.field select{text-align:left;text-align-last:left;padding:4px 0}}
 
@@ -283,12 +316,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <a class="brand" href="#top"><img class="logo" src="img/vib.svg" alt=""><span>Merkez Efendi<small data-i18n="brand-sub">Studentenwohnheim Dortmund</small></span></a>
     <nav aria-label="Navigation">
-      <a href="#angebot" data-i18n="nav1">Angebot</a><a href="#studium" data-i18n="nav2">Unterricht &amp; Mentoring</a><a href="#einblicke" data-i18n="nav3">Einblicke</a><a href="#lage" data-i18n="nav4">Lage</a><a href="#faq">FAQ</a><a href="#kontakt" data-i18n="nav5">Kontakt</a>
+      <a href="#einblicke" data-i18n="nav3">Einblicke</a><a href="#angebot" data-i18n="nav1">Angebot</a><a href="#studium" data-i18n="nav2">Unterricht &amp; Mentoring</a><a href="#lage" data-i18n="nav4">Lage</a><a href="#faq">FAQ</a><a href="#kontakt" data-i18n="nav5">Kontakt</a>
     </nav>
     <div class="lang" role="group" aria-label="Sprache / Dil / Language">
       <button data-lang="de" lang="de" aria-pressed="true">DE</button><button data-lang="tr" lang="tr" aria-pressed="false">TR</button><button data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn cta-top" href="#kontakt" data-i18n="cta">Platz anfragen</a>
+    <a class="btn cta-top" href="#kontakt"><span data-i18n="cta">Platz anfragen</span><span class="arr" aria-hidden="true"></span></a>
   </div>
 </header>
 
@@ -299,7 +332,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p class="who" data-i18n="who">Dortmund Merkez Efendi · für muslimische Studierende</p>
       <h1 data-i18n="h1">Dein Zuhause für das Studium. <span>Mitten in Dortmund.</span></h1>
       <p class="sub" data-i18n="herosub">Schlafplatz, Lernraum, drei frische Halal-Mahlzeiten am Tag, islamischer Unterricht und Mentoring im Haus, alles in einer Wohnkostenpauschale. Bachstraße 5–7, 13&nbsp;Minuten bis zum Hauptbahnhof.</p>
-      <div class="actions"><a class="btn" href="#kontakt" data-i18n="cta">Platz anfragen</a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
+      <div class="actions"><a class="btn" href="#kontakt"><span data-i18n="cta">Platz anfragen</span><span class="arr" aria-hidden="true"></span></a><a class="btn tinted" href="#lage" data-i18n="cta2">Weg zur Uni ansehen</a></div>
     </div>
     <div class="hero-photo">
       <figure class="photo"><img src="img/haus.jpg" alt="Das Wohnheim in der Bachstraße" style="object-position:40% 50%"><figcaption><span data-i18n="ph0">Unser Haus in der Bachstraße</span><small>Bild © Google</small></figcaption></figure>
@@ -309,7 +342,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="sec alt" id="angebot">
+<section class="sec" id="einblicke">
+  <div class="wrap">
+    <h2 data-i18n="gal-h">So wohnst du bei uns.</h2>
+    <p class="sub" data-i18n="gal-sub">Mesjid und Lernraum sind echte Fotos aus dem Haus. Für Schlafzimmer und Speisesaal zeigen wir Beispielbilder, bis eigene Fotos da sind.</p>
+    <div class="gallery">
+      <figure class="photo"><img src="img/mescid-hell.jpg" alt="Gebetsraum (Mesjid) im Haus" loading="lazy"><figcaption><span data-i18n="ph7">Unser Mesjid</span></figcaption></figure>
+      <figure class="photo"><img src="img/zimmer.jpg" alt="Zimmer mit Etagenbetten" loading="lazy"><figcaption><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/lernraum.jpg" alt="Lernraum mit Arbeitstischen" loading="lazy"><figcaption><span data-i18n="ph2">Lernraum</span></figcaption></figure>
+      <figure class="photo"><img src="img/speisesaal.jpg" alt="Studenten beim Essen im Speisesaal" loading="lazy"><figcaption><span data-i18n="ph4">Speisesaal</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
+      <figure class="photo"><img src="img/mihrab.jpg" alt="Mihrab im Gebetsraum" loading="lazy"><figcaption><span data-i18n="ph8">Mihrab</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="sec alt" id="stimmen">
+  <div class="wrap">
+    <h2 data-i18n="al-h">Das sagen Ehemalige.</h2>
+    <div class="quotes">
+      <figure style="margin:0"><blockquote data-i18n="al1">Die Zeit im Merkez-Efendi-Wohnheim hat mich in meiner persönlichen Entwicklung sehr begleitet. Als ich neu zum Studium nach Dortmund kam, hat mir das Wohnheim sehr erleichtert, Anschluss zu finden.</blockquote>
+        <cite class="todo" data-i18n="al1c">[Name, Studiengang, Hochschule]</cite></figure>
+      <p class="more todo" data-i18n="al-more">[Weitere Stimmen von Ehemaligen folgen, mit Namen und Zustimmung]</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="angebot">
   <div class="wrap offer">
     <div>
       <h2 data-i18n="offer-h">Alles drin. Du kümmerst dich ums Studium.</h2>
@@ -364,21 +421,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="sec" id="einblicke">
-  <div class="wrap">
-    <h2 data-i18n="gal-h">So wohnst du bei uns.</h2>
-    <p class="sub" data-i18n="gal-sub">Mesjid und Lernraum sind echte Fotos aus dem Haus. Für Schlafzimmer und Speisesaal zeigen wir Beispielbilder, bis eigene Fotos da sind.</p>
-    <div class="gallery">
-      <figure class="photo"><img src="img/mescid-hell.jpg" alt="Gebetsraum (Mesjid) im Haus" loading="lazy"><figcaption><span data-i18n="ph7">Unser Mesjid</span></figcaption></figure>
-      <figure class="photo"><img src="img/zimmer.jpg" alt="Zimmer mit Etagenbetten" loading="lazy"><figcaption><span data-i18n="ph3">Schlafzimmer</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/lernraum.jpg" alt="Lernraum mit Arbeitstischen" loading="lazy"><figcaption><span data-i18n="ph2">Lernraum</span></figcaption></figure>
-      <figure class="photo"><img src="img/speisesaal.jpg" alt="Studenten beim Essen im Speisesaal" loading="lazy"><figcaption><span data-i18n="ph4">Speisesaal</span><small data-i18n="ex">Beispielfoto</small></figcaption></figure>
-      <figure class="photo"><img src="img/mihrab.jpg" alt="Mihrab im Gebetsraum" loading="lazy"><figcaption><span data-i18n="ph8">Mihrab</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="lage">
+<section class="sec" id="lage">
   <div class="wrap">
     <h2 data-i18n="loc-h">Wo studierst du?</h2>
     <p class="sub" data-i18n="loc-sub">Wähle deine Hochschule und sieh die schnellste Verbindung ab Haustür an einem Werktagmorgen.</p>
@@ -416,17 +459,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <div class="list" id="stops"></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="stimmen">
-  <div class="wrap">
-    <h2 data-i18n="al-h">Das sagen Ehemalige.</h2>
-    <div class="quotes">
-      <figure style="margin:0"><blockquote data-i18n="al1">Die Zeit im Merkez-Efendi-Wohnheim hat mich in meiner persönlichen Entwicklung sehr begleitet. Als ich neu zum Studium nach Dortmund kam, hat mir das Wohnheim sehr erleichtert, Anschluss zu finden.</blockquote>
-        <cite class="todo" data-i18n="al1c">[Name, Studiengang, Hochschule]</cite></figure>
-      <p class="more todo" data-i18n="al-more">[Weitere Stimmen von Ehemaligen folgen, mit Namen und Zustimmung]</p>
     </div>
   </div>
 </section>
@@ -481,23 +513,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <div>
           <p class="list-h" data-i18n="req">Deine Anfrage</p>
           <div class="list">
-            <div class="field"><label for="f-name" data-i18n="name">Name</label><input id="f-name" autocomplete="name" placeholder="Vor- und Nachname"></div>
-            <div class="field"><label for="f-reach" data-i18n="mail">E-Mail</label><input id="f-reach" type="email" autocomplete="email" placeholder="name@beispiel.de"></div>
+            <div class="field"><label for="f-name" data-i18n="name">Name</label><input id="f-name" required autocomplete="name" placeholder="Vor- und Nachname"></div>
+            <div class="field"><label for="f-reach" data-i18n="mail">E-Mail</label><input id="f-reach" type="email" required autocomplete="email" placeholder="name@beispiel.de"></div>
             <div class="field"><label for="f-uni" data-i18n="uni">Hochschule</label><select id="f-uni"></select></div>
             <div class="field"><label for="f-date" data-i18n="from">Einzug ab</label><input id="f-date" type="month" value="2027-03"></div>
           </div>
         </div>
         <div class="list">
-          <div class="area"><label for="f-msg" data-i18n="msg">Nachricht</label><textarea id="f-msg"></textarea></div>
+          <div class="area"><label for="f-msg" data-i18n="msg">Nachricht (optional)</label><textarea id="f-msg"></textarea></div>
           
         </div>
-        <div><button class="btn" type="submit" data-i18n="send">Anfrage senden</button></div>
+        <div><p class="promise" data-i18n="promise">Die Wohnheimleitung meldet sich in der Regel innerhalb von 2 Tagen bei dir.</p><button class="btn send" type="submit"><span class="lbl" data-i18n="send">Anfrage senden</span><span class="arr" aria-hidden="true"></span><span class="done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sentbtn">Mail geöffnet</span></span></button><p class="err" id="err" role="alert" hidden data-i18n="err">Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.</p></div>
         <p class="sent" id="sent" hidden data-i18n="sent">Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage an dortmund01@gmail.com. Du musst sie dort nur noch absenden.</p>
       </form>
     </div>
   </div>
 </section>
 </main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LodgingBusiness", "name": "Studentenwohnheim Merkez Efendi", "description": "Studentenwohnheim für männliche muslimische Studierende in Dortmund mit Verpflegung, Lernraum, Unterricht und Mentoring.", "address": {"@type": "PostalAddress", "streetAddress": "Bachstraße 5–7", "postalCode": "44147", "addressLocality": "Dortmund", "addressCountry": "DE"}, "email": "dortmund01@gmail.com", "priceRange": "ca. 300 € / Monat", "parentOrganization": {"@type": "Organization", "name": "VIB Dortmund", "url": "https://vib-dortmund.de"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wer kann bei euch wohnen?", "acceptedAnswer": {"@type": "Answer", "text": "Männliche muslimische Studierende, die in Dortmund oder Umgebung studieren."}}, {"@type": "Question", "name": "Was kostet ein Platz?", "acceptedAnswer": {"@type": "Answer", "text": "Die Wohnkostenpauschale liegt bei ca. 300 € im Monat. Drin sind Schlafplatz, Lernraum, drei Mahlzeiten, Unterricht und Nebenkosten."}}, {"@type": "Question", "name": "Muss ich Möbel mitbringen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bett, Arbeitstisch und Stauraum sind vorhanden."}}, {"@type": "Question", "name": "Kann ich mir das Haus vorher ansehen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, gern. Schreib uns, dann macht ihr einen Termin aus."}}]}]}</script>
 
 <footer>
   <div class="wrap">
@@ -563,9 +596,11 @@ const T={
  role:{tr:"Yurt yönetimi · Almanca ve Türkçe",en:"Dorm management · German and Turkish"},
  tel:{tr:"Telefon",en:"Phone"}, addr:{tr:"Adres",en:"Address"}, hours:{tr:"Ulaşım saatleri",en:"Available"}, "hours-v":{tr:"[Saatler eklenecek]",en:"[Add hours]"},
  wa:{tr:"WhatsApp’tan yaz",en:"Message on WhatsApp"},
- req:{tr:"Talebin",en:"Your request"}, name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"}, from:{tr:"Taşınma tarihi",en:"Move in from"}, msg:{tr:"Mesaj",en:"Message"},
+ req:{tr:"Talebin",en:"Your request"}, name:{tr:"Ad Soyad",en:"Name"}, mail:{tr:"E-posta",en:"Email"}, from:{tr:"Taşınma tarihi",en:"Move in from"}, msg:{tr:"Mesaj (isteğe bağlı)",en:"Message (optional)"},
  consent:{tr:"Bilgilerimin talebimin işlenmesi için saklanmasına izin veriyorum.",en:"My details may be stored to handle this request."},
- send:{tr:"Talebi gönder",en:"Send request"},
+ send:{tr:"Talebi gönder",en:"Send request"}, sentbtn:{tr:"E-posta açıldı",en:"Mail opened"},
+ promise:{tr:"Yurt yönetimi genellikle 2 gün içinde sana geri döner.",en:"The dorm manager usually gets back to you within 2 days."},
+ err:{tr:"Lütfen adını ve geçerli bir e-posta adresi gir.",en:"Please enter your name and a valid email address."},
  sent:{tr:"E-posta programın, dortmund01@gmail.com adresine hazır talebinle açılıyor. Sadece göndermen yeterli.",en:"Your email app opens with the finished request to dortmund01@gmail.com. Just hit send."},
  legal:{tr:"<a href=\"https://vib-dortmund.de/impressum\">Künye</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Gizlilik</a>",en:"<a href=\"https://vib-dortmund.de/impressum\">Legal notice</a> · <a href=\"https://vib-dortmund.de/datenschutz\">Privacy</a>"},
  "brand-sub":{tr:"Dortmund öğrenci yurdu",en:"Student residence Dortmund"},
@@ -664,10 +699,18 @@ $("#unis").addEventListener("click",e=>{const b=e.target.closest(".row");if(b){s
 function showTab(t){[["ov",ov],["near",near]].forEach(([k,el])=>{el.hidden=k!==t;$("#tab-"+k).setAttribute("aria-selected",k===t)})}
 $("#tab-ov").onclick=()=>showTab("ov");$("#tab-near").onclick=()=>showTab("near");
 $("#form").addEventListener("submit",e=>{e.preventDefault();
+  const btn=$("#form .send");
+  if(btn.classList.contains("is-sent")) return;               /* Doppelklick: nicht zweimal öffnen */
   const v=id=>$(id).value.trim(), uni=$("#f-uni").selectedOptions[0]?.text||"";
+  const okName=v("#f-name").length>1, okMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("#f-reach"));
+  $("#f-name").setAttribute("aria-invalid",!okName); $("#f-reach").setAttribute("aria-invalid",!okMail);
+  if(!okName||!okMail){$("#err").hidden=false;(okName?$("#f-reach"):$("#f-name")).focus();return}
+  $("#err").hidden=true;
   const body=`Name: ${v("#f-name")}\nE-Mail: ${v("#f-reach")}\nHochschule: ${uni}\nEinzug ab: ${v("#f-date")}\n\n${v("#f-msg")}`;
-  location.href="mailto:dortmund01@gmail.com?subject="+encodeURIComponent("Platzanfrage Wohnheim – "+v("#f-name"))+"&body="+encodeURIComponent(body);
-  $("#sent").hidden=false});
+  location.href="mailto:dortmund01@gmail.com?subject="+encodeURIComponent("Platzanfrage Wohnheim – "+v("#f-name"))+"&body="+encodeURIComponent(body.slice(0,1800));
+  btn.classList.add("is-sent"); $("#sent").hidden=false;
+  setTimeout(()=>btn.classList.remove("is-sent"),6000)});
+["#f-name","#f-reach"].forEach(id=>$(id).addEventListener("input",e=>e.target.removeAttribute("aria-invalid")));
 let start="de";
 const h=location.hash.slice(1);
 if(["de","tr","en"].includes(h)) start=h;
