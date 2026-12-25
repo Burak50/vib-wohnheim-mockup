@@ -22,7 +22,7 @@
    a Dortmund street sign, a departure board, and an 8-point star pattern in the one dark band.
    Contrast (light): ink #18181b on #fff 17:1 · secondary #6b6b70 on #fff 5.3:1 · copper #9c4310 on #fff 6.4:1 · amber #ffb020 on #111 10:1 */
 :root{
-  --bg:#ffffff; --bg2:#eff4f9; --fill:#ffffff; --sep:rgba(60,60,67,.18);
+  --bg:#ffffff; --bg2:#eaf2fa; --warm:#f7f3ea; --fill:#ffffff; --sep:rgba(60,60,67,.18);
   --label:#14202e; --label2:#5d6673; --tint:#1f5a9e; --tint-fill:rgba(31,90,158,.10);
   --glass:rgba(255,255,255,.74); --todo:#6b6b70;
   --ubahn:#0a5fd6; --sbahn:#2f7d32; --bus:#8a3fb5; --re:#c62828;
@@ -33,13 +33,13 @@
   --r-l:20px; --r-m:14px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --bg:#000000; --bg2:#111113; --warm:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
   --label:#f5f5f7; --label2:#a1a1a6; --tint:#7fb2ff; --tint-fill:rgba(127,178,255,.14);
   --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
   --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
   --board:#0d1c31; --night:#0e1a2a; --night-fg:#e8eef6; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000; --bg2:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
+  --bg:#000000; --bg2:#111113; --warm:#111113; --fill:#1c1c1e; --sep:rgba(84,84,88,.6);
   --label:#f5f5f7; --label2:#a1a1a6; --tint:#7fb2ff; --tint-fill:rgba(127,178,255,.14);
   --glass:rgba(20,20,22,.74); --todo:#a1a1a6;
   --ubahn:#4f9bff; --sbahn:#5ccb5f; --bus:#c58af0; --re:#ff6961;
@@ -51,7 +51,7 @@ h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08}
 p{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .sec{padding-block:96px}
-.sec.alt{background:var(--bg2)}
+.sec.alt{background:var(--warm)}
 .sub{color:var(--label2);font-size:20px;line-height:1.45;max-width:33em;margin-top:14px}
 :focus-visible{outline:3px solid var(--tint);outline-offset:2px;border-radius:8px}
 .todo{color:var(--todo);font-style:italic}
@@ -344,9 +344,19 @@ form{display:flex;flex-direction:column;gap:22px;min-width:0}
 .sent{background:var(--tint-fill);color:var(--label);border-radius:var(--r-m);padding:14px 16px;font-size:15px}
 @media (max-width:480px){.field{flex-direction:column;align-items:stretch;gap:0;padding:10px 16px}.field label{width:auto;font-size:13px;color:var(--label2)}.field input,.field select{text-align:left;text-align-last:left;padding:4px 0}}
 
-footer a{color:inherit}
-footer{padding-block:28px;font-size:12px;color:var(--label2);background:var(--bg2);border-top:1px solid var(--sep)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* same structure as the footer of vib-dortmund.de, in the blue of the dorm */
+footer{background:#0f2440;color:rgba(255,255,255,.78);padding-block:64px 32px;font-size:15px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+footer a:hover{border-color:#fff}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+footer .badge{display:inline-block;background:#fff;border-radius:6px;padding:10px 16px}
+footer .badge img{display:block;height:46px;width:auto}
+footer .claim{font-weight:600;font-size:19px;line-height:1.35;color:#fff;margin-top:18px;max-width:17em}
+footer .head{font-weight:600;font-size:14px;color:rgba(255,255,255,.62);margin-bottom:12px}
+footer .cols a{display:table;margin-top:12px}
+footer .legal{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:13px}
+footer .legal a{color:inherit;border:0}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr;gap:32px}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 
@@ -568,14 +578,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <footer>
   <div class="wrap">
-    <span>Dortmund Merkez Efendi · VIB – Verein zur Integration und Bildung e.V. · Bachstraße 5–7 · 44147 Dortmund</span>
-    <span data-i18n="legal"><a href="https://vib-dortmund.de/impressum">Impressum</a> · <a href="https://vib-dortmund.de/datenschutz">Datenschutz</a></span>
-    <span data-i18n="credits">Kartendaten © OpenStreetMap-Mitwirkende · Fahrplandaten VRR</span>
+    <div class="cols">
+      <div>
+        <span class="badge"><img src="img/vib.svg" alt="VIB Dortmund e.V."></span>
+        <p class="claim" data-i18n="ft-claim">Ein Angebot des Vereins zur Integration und Bildung in Dortmund e.V.</p>
+      </div>
+      <div>
+        <p class="head" data-i18n="ft-visit">Besuchen</p>
+        <p>Bachstraße 5–7<br>44147 Dortmund</p>
+        <span data-i18n="ft-mosque"><a href="https://vib-dortmund.de/moschee">Unsere Moschee</a></span>
+      </div>
+      <div>
+        <p class="head" data-i18n="nav5">Kontakt</p>
+        <a href="mailto:wohnheim@vib-dortmund.de">wohnheim@vib-dortmund.de</a>
+        <span data-i18n="ft-site"><a href="https://vib-dortmund.de/">vib-dortmund.de</a></span>
+      </div>
+    </div>
+    <div class="legal">
+      <span data-i18n="credits">Kartendaten © OpenStreetMap-Mitwirkende · Fahrplandaten VRR</span>
+      <span data-i18n="legal"><a href="https://vib-dortmund.de/impressum">Impressum</a> · <a href="https://vib-dortmund.de/datenschutz">Datenschutz</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
 const T={
+ "ft-claim":{tr:"Dortmund Entegrasyon ve Eğitim Derneği’nin (VIB) bir hizmetidir.",en:"Run by VIB, the Association for Integration and Education in Dortmund."},
+ "ft-visit":{tr:"Ziyaret",en:"Visit"},
+ "ft-mosque":{tr:"<a href=\"https://vib-dortmund.de/tr/cami\">Camimiz</a>",en:"<a href=\"https://vib-dortmund.de/en/mosque\">Our mosque</a>"},
+ "ft-site":{tr:"<a href=\"https://vib-dortmund.de/tr\">vib-dortmund.de</a>",en:"<a href=\"https://vib-dortmund.de/en\">vib-dortmund.de</a>"},
  note:{tr:"Taslak · Yatak odası ve yemekhane fotoğrafları yakında eklenecek · Yetkili kişi ve telefon henüz yer tutucudur",en:"Draft · Photos of the bedroom and dining room will follow · Contact person and phone are placeholders"},
  nav1:{tr:"İmkânlar",en:"What we offer"}, nav2:{tr:"Ders ve Mentorluk",en:"Classes &amp; Mentoring"}, nav3:{tr:"İçeriden",en:"Inside"}, nav4:{tr:"Konum",en:"Location"}, nav5:{tr:"İletişim",en:"Contact"},
  cta:{tr:"Yer talep et",en:"Request a place"}, cta2:{tr:"Üniversiteye yolu gör",en:"See your route to uni"},
